@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TripSplit - تقسيم مصاريف الرحلات بسهولة</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/enhanced-ui.css" />
+    <script>
+        // Initialize performance monitoring and redirect to homepage
+        window.onload = function() {
+            // Load performance and security manager
+            const script = document.createElement('script');
+            script.src = 'js/performance-security.js';
+            document.head.appendChild(script);
+            
+            // Load UI enhancements
+            const uiScript = document.createElement('script');
+            uiScript.src = 'js/ui-enhancements.js';
+            document.head.appendChild(uiScript);
+            
+            setTimeout(function() {
+                window.location.href = 'pages/homepage.html';
+            }, 1000);
+        };
+    </script>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripsplit7589back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="loading-content animate-fade-in">
+            <h1 class="gradient-text">TripSplit</h1>
+            <p class="animate-slide-up">جاري تحميل النظام...</p>
+            <div class="loading-spinner animate-spin"></div>
+            <div class="loading-progress">
+                <div class="progress-bar-enhanced" data-progress="100"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fallback link in case JavaScript is disabled -->
+    <noscript>
+        <div class="no-script-message">
+            <p>JavaScript معطل. يرجى <a href="pages/homepage.html">النقر هنا</a> للانتقال إلى الصفحة الرئيسية لـ TripSplit.</p>
+        </div>
+    </noscript>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>

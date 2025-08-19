@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الرحلة - TripSplit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        'bg-primary': '#ffffff',
+                        'bg-secondary': '#f8fafc',
+                        'text-primary': '#1e293b',
+                        'text-secondary': '#64748b',
+                        'border-color': '#e2e8f0'
+                    },
+                    borderRadius: {
+                        'button': '12px',
+                        'card': '16px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .expense-item {
+            transition: all 0.3s ease;
+        }
+        
+        .expense-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .participant-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .alert {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+    </style>
+</head>
+<body class="bg-bg-secondary font-cairo">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button onclick="goBack()" class="text-white hover:text-gray-200 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 id="tripTitle" class="text-2xl font-bold">رحلة إسطنبول</h1>
+                        <p id="tripDates" class="text-white/80 text-sm">15 مارس - 20 مارس 2024</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <p class="text-white/80 text-sm">منظم الرحلة</p>
+                    <p id="organizerName" class="font-semibold">أحمد محمد</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Progress Bar -->
+        <div class="bg-white rounded-card p-6 mb-8 card-shadow">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-text-primary">تقدم الرحلة</h2>
+                <span id="progressPercentage" class="text-2xl font-bold text-primary">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Participants Card -->
+            <div class="stat-card text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-purple-100 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-primary mb-2" id="participantCount">1</h3>
+                <p class="text-text-secondary font-medium">عدد المشاركين</p>
+            </div>
+
+            <!-- Budget Card -->
+            <div class="stat-card text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-success mb-2" id="totalBudget">₺15.000</h3>
+                <p class="text-text-secondary font-medium">الميزانية الإجمالية</p>
+            </div>
+
+            <!-- Expenses Card -->
+            <div class="stat-card text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-primary mb-2" id="totalExpenses">₺0</h3>
+                <p class="text-text-secondary font-medium">إجمالي المصاريف</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-4 mb-8 justify-center">
+            <button onclick="openModal('participantModal')" class="btn-primary">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                إضافة مشارك
+            </button>
+            <button onclick="openModal('expenseModal')" class="btn-primary">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                إضافة مصروف
+            </button>
+            <button id="favoriteBtn" onclick="toggleFavorite()" class="btn-secondary">
+                <svg id="favoriteIcon" class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                <span id="favoriteText">إضافة للمفضلة</span>
+            </button>
+            <button onclick="openModal('settingsModal')" class="btn-secondary">
+                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                الإعدادات
+            </button>
+        </div>
+
+        <!-- Content Tabs -->
+        <div class="bg-white rounded-card card-shadow">
+            <!-- Tab Navigation -->
+            <div class="flex border-b border-border-color">
+                <button onclick="switchTab('participants')" id="participantsTab" class="flex-1 py-4 px-6 text-center font-semibold text-primary border-b-2 border-primary">
+                    المشاركون
+                </button>
+                <button onclick="switchTab('expenses')" id="expensesTab" class="flex-1 py-4 px-6 text-center font-semibold text-text-secondary hover:text-primary transition-colors">
+                    المصاريف
+                </button>
+                <button onclick="switchTab('activities')" id="activitiesTab" class="flex-1 py-4 px-6 text-center font-semibold text-text-secondary hover:text-primary transition-colors">
+                    الأنشطة الأخيرة
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-6">
+                <!-- Participants Tab -->
+                <div id="participantsContent" class="tab-content">
+                    <div class="space-y-4" id="participantsList">
+                        <!-- Participants will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Expenses Tab -->
+                <div id="expensesContent" class="tab-content hidden">
+                    <div class="space-y-4" id="expensesList">
+                        <!-- Expenses will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Activities Tab -->
+                <div id="activitiesContent" class="tab-content hidden">
+                    <div class="space-y-4" id="recentActivities">
+                        <!-- Recent activities will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Participant Modal -->
+    <div id="participantModal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-text-primary">إضافة مشارك جديد</h2>
+                <button onclick="closeModal('participantModal')" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="participantForm">
+                <div class="form-group">
+                    <label class="form-label">اسم المشارك</label>
+                    <input type="text" id="participantName" class="form-input" placeholder="أدخل اسم المشارك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" id="participantPhone" class="form-input" placeholder="05xxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" id="participantEmail" class="form-input" placeholder="example@email.com">
+                </div>
+                
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">إضافة المشارك</button>
+                    <button type="button" onclick="closeModal('participantModal')" class="btn-secondary flex-1">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-text-primary">إضافة مصروف جديد</h2>
+                <button onclick="closeModal('expenseModal')" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label class="form-label">عنوان المصروف</label>
+                    <input type="text" id="expenseTitle" class="form-input" placeholder="مثال: وجبة عشاء" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">المبلغ</label>
+                    <input type="number" id="expenseAmount" class="form-input" placeholder="0.00" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الفئة</label>
+                    <select id="expenseCategory" class="form-select" required>
+                        <option value="">اختر الفئة</option>
+                        <option value="food">طعام وشراب</option>
+                        <option value="transport">مواصلات</option>
+                        <option value="accommodation">إقامة</option>
+                        <option value="activities">أنشطة وترفيه</option>
+                        <option value="shopping">تسوق</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">من دفع؟</label>
+                    <select id="expensePaidBy" class="form-select" required>
+                        <option value="">اختر المشارك</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">تاريخ المصروف</label>
+                    <input type="date" id="expenseDate" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ملاحظات (اختياري)</label>
+                    <textarea id="expenseNotes" class="form-input" rows="3" placeholder="أي ملاحظات إضافية..."></textarea>
+                </div>
+                
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">إضافة المصروف</button>
+                    <button type="button" onclick="closeModal('expenseModal')" class="btn-secondary flex-1">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-text-primary">إعدادات الرحلة</h2>
+                <button onclick="closeModal('settingsModal')" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="form-group">
+                    <label class="form-label">اسم الرحلة</label>
+                    <input type="text" id="settingsTripName" class="form-input">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الوجهة</label>
+                    <input type="text" id="settingsDestination" class="form-input">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">تاريخ البداية</label>
+                        <input type="date" id="settingsStartDate" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تاريخ النهاية</label>
+                        <input type="date" id="settingsEndDate" class="form-input">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">وصف الرحلة</label>
+                    <textarea id="settingsDescription" class="form-input" rows="3" placeholder="وصف مختصر عن الرحلة والأنشطة المخططة..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الميزانية الإجمالية</label>
+                    <input type="number" id="settingsBudget" class="form-input" step="0.01">
+                </div>
+                
+                <div class="flex gap-4 mt-6">
+                    <button onclick="updateTripSettings()" class="btn-primary flex-1">حفظ التغييرات</button>
+                    <button onclick="closeModal('settingsModal')" class="btn-secondary flex-1">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tripData = {};
+        let currentTab = 'participants';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTripData();
+            setTodayAsDefault();
+        });
+
+        // Load trip data from localStorage
+        function loadTripData() {
+            const currentTripId = localStorage.getItem('currentTrip');
+            if (currentTripId) {
+                const storedData = localStorage.getItem(currentTripId);
+                if (storedData) {
+                    tripData = JSON.parse(storedData);
+                    updateTripDisplay();
+                    updateRecentActivities();
+                } else {
+                    showAlert('لم يتم العثور على بيانات الرحلة', 'error');
+                }
+            } else {
+                showAlert('لم يتم تحديد رحلة', 'error');
+            }
+        }
+
+        // Update trip display
+        function updateTripDisplay() {
+            // Update header
+            document.getElementById('tripTitle').textContent = tripData.tripName || tripData.name || 'رحلة جديدة';
+            document.getElementById('tripDates').textContent = `${formatDate(tripData.startDate)} - ${formatDate(tripData.endDate)}`;
+            document.getElementById('organizerName').textContent = tripData.organizer || tripData.createdBy || 'غير محدد';
+
+            // Calculate budget - check multiple possible fields
+            let actualBudget = 0;
+            if (tripData.budget) {
+                actualBudget = parseFloat(tripData.budget);
+            } else if (tripData.totalBudget) {
+                actualBudget = parseFloat(tripData.totalBudget);
+            } else if (tripData.maxExpenseAmount) {
+                actualBudget = parseFloat(tripData.maxExpenseAmount);
+            }
+
+            // Calculate total expenses from actual expenses
+            let totalExpenses = 0;
+            if (tripData.expenses && tripData.expenses.length > 0) {
+                totalExpenses = tripData.expenses.reduce((sum, expense) => sum + parseFloat(expense.amount || 0), 0);
+            }
+
+            const remainingBudget = actualBudget - totalExpenses;
+            const progressPercentage = actualBudget > 0 ? Math.min((totalExpenses / actualBudget) * 100, 100) : 0;
+
+            // Update statistics
+            document.getElementById('participantCount').textContent = tripData.participants ? tripData.participants.length : 1;
+            document.getElementById('totalBudget').textContent = formatCurrency(actualBudget);
+            document.getElementById('totalExpenses').textContent = formatCurrency(totalExpenses);
+            
+            // Update progress
+            document.getElementById('progressPercentage').textContent = Math.round(progressPercentage) + '%';
+            document.getElementById('progressFill').style.width = progressPercentage + '%';
+
+            // Update content
+            updateParticipantsList();
+            updateExpensesList();
+            populateExpenseForm();
+            
+            // Update favorite button
+            updateFavoriteButton();
+        }
+
+        // Update recent activities based on actual data
+        function updateRecentActivities() {
+            const activitiesContainer = document.getElementById('recentActivities');
+            let activities = [];
+            
+            // Add trip creation activity
+            if (tripData.createdAt) {
+                activities.push({
+                    type: 'trip_created',
+                    message: `تم إنشاء الرحلة "${tripData.tripName || tripData.name}"`,
+                    date: tripData.createdAt,
+                    avatar: tripData.organizer ? tripData.organizer.charAt(0) : 'م',
+                    amount: null
+                });
+            }
+            
+            // Add participant join activities
+            if (tripData.participants && tripData.participants.length > 1) {
+                tripData.participants.forEach(participant => {
+                    if (participant.role !== 'organizer' && participant.joinedAt) {
+                        activities.push({
+                            type: 'participant_joined',
+                            message: `${participant.name} انضم للرحلة`,
+                            date: participant.joinedAt,
+                            avatar: participant.avatar || participant.name.charAt(0),
+                            amount: null
+                        });
+                    }
+                });
+            }
+            
+            // Add expense activities
+            if (tripData.expenses && tripData.expenses.length > 0) {
+                tripData.expenses.forEach(expense => {
+                    activities.push({
+                        type: 'expense_added',
+                        message: `${expense.paidBy} أضاف مصروف "${expense.title}"`,
+                        date: expense.createdAt || expense.date,
+                        avatar: expense.paidBy ? expense.paidBy.charAt(0) : 'م',
+                        amount: -expense.amount
+                    });
+                });
+            }
+            
+            // Sort activities by date (newest first)
+            activities.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // Take only the 5 most recent activities
+            activities = activities.slice(0, 5);
+            
+            // Generate HTML
+            let html = '';
+            if (activities.length === 0) {
+                html = '<div class="text-center p-6 text-text-secondary">لا توجد أنشطة حتى الآن</div>';
+            } else {
+                activities.forEach(activity => {
+                    const timeAgo = getTimeAgo(activity.date);
+                    html += `
+                        <div class="flex items-center space-x-3 space-x-reverse p-3 bg-bg-secondary rounded-lg">
+                            <div class="participant-avatar">${activity.avatar}</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-text-primary">${activity.message}</p>
+                                <p class="text-xs text-text-secondary">${timeAgo}</p>
+                            </div>
+                            ${activity.amount ? `<span class="text-sm font-semibold text-danger">${formatCurrency(activity.amount)}</span>` : ''}
+                        </div>
+                    `;
+                });
+            }
+            
+            activitiesContainer.innerHTML = html;
+        }
+        
+        // Helper function to get time ago string
+        function getTimeAgo(dateString) {
+            const now = new Date();
+            const date = new Date(dateString);
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            if (diffInSeconds < 60) {
+                return 'منذ لحظات';
+            } else if (diffInSeconds < 3600) {
+                const minutes = Math.floor(diffInSeconds / 60);
+                return `منذ ${minutes} دقيقة`;
+            } else if (diffInSeconds < 86400) {
+                const hours = Math.floor(diffInSeconds / 3600);
+                return `منذ ${hours} ساعة`;
+            } else if (diffInSeconds < 604800) {
+                const days = Math.floor(diffInSeconds / 86400);
+                return `منذ ${days} يوم`;
+            } else {
+                return date.toLocaleDateString('ar-SA', {
+                    day: 'numeric',
+                    month: 'long'
+                });
+            }
+        }
+
+        // Update participants list
+        function updateParticipantsList() {
+            const container = document.getElementById('participantsList');
+            let html = '';
+
+            if (tripData.participants && tripData.participants.length > 0) {
+                tripData.participants.forEach((participant, index) => {
+                    const isOrganizer = participant.role === 'organizer' || index === 0;
+                    html += `
+                        <div class="flex items-center justify-between p-4 bg-bg-secondary rounded-lg">
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <div class="participant-avatar">${participant.name ? participant.name.charAt(0) : 'م'}</div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary">${participant.name || 'مشارك'}</h4>
+                                    <p class="text-sm text-text-secondary">${participant.phone || 'لا يوجد رقم هاتف'}</p>
+                                    ${isOrganizer ? '<span class="text-xs bg-primary text-white px-2 py-1 rounded-full">منظم الرحلة</span>' : ''}
+                                </div>
+                            </div>
+                            ${!isOrganizer ? `<button onclick="removeParticipant(${index})" class="text-danger hover:text-red-700 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>` : ''}
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<div class="text-center p-6 text-text-secondary">لا يوجد مشاركون حتى الآن</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Update expenses list
+        function updateExpensesList() {
+            const container = document.getElementById('expensesList');
+            let html = '';
+
+            if (tripData.expenses && tripData.expenses.length > 0) {
+                tripData.expenses.forEach((expense, index) => {
+                    const categoryIcons = {
+                        food: '🍽️',
+                        transport: '🚗',
+                        accommodation: '🏨',
+                        activities: '🎯',
+                        shopping: '🛍️',
+                        other: '📝'
+                    };
+
+                    html += `
+                        <div class="expense-item flex items-center justify-between p-4 bg-bg-secondary rounded-lg">
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <div class="text-2xl">${categoryIcons[expense.category] || '📝'}</div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary">${expense.title}</h4>
+                                    <p class="text-sm text-text-secondary">دفع بواسطة: ${expense.paidBy}</p>
+                                    <p class="text-xs text-text-secondary">${formatDate(expense.date)}</p>
+                                    ${expense.notes ? `<p class="text-xs text-text-secondary mt-1">${expense.notes}</p>` : ''}
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-lg font-bold text-danger">${formatCurrency(expense.amount)}</span>
+                                <button onclick="removeExpense(${index})" class="block mt-2 text-danger hover:text-red-700 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<div class="text-center p-6 text-text-secondary">لا توجد مصاريف حتى الآن</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Populate expense form with participants
+        function populateExpenseForm() {
+            const select = document.getElementById('expensePaidBy');
+            select.innerHTML = '<option value="">اختر المشارك</option>';
+
+            if (tripData.participants && tripData.participants.length > 0) {
+                tripData.participants.forEach(participant => {
+                    const option = document.createElement('option');
+                    option.value = participant.name || 'مشارك';
+                    option.textContent = participant.name || 'مشارك';
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('[id$="Tab"]').forEach(tab => {
+                tab.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                tab.classList.add('text-text-secondary');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+
+            // Add active class to selected tab
+            const activeTab = document.getElementById(tabName + 'Tab');
+            activeTab.classList.remove('text-text-secondary');
+            activeTab.classList.add('text-primary', 'border-b-2', 'border-primary');
+
+            currentTab = tabName;
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            
+            // Populate settings modal with current data
+            if (modalId === 'settingsModal') {
+                document.getElementById('settingsTripName').value = tripData.tripName || tripData.name || '';
+                document.getElementById('settingsDestination').value = tripData.destination || '';
+                document.getElementById('settingsDescription').value = tripData.description || '';
+                document.getElementById('settingsStartDate').value = tripData.startDate || '';
+                document.getElementById('settingsEndDate').value = tripData.endDate || '';
+                document.getElementById('settingsBudget').value = tripData.budget || tripData.totalBudget || '';
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            // Reset forms
+            const form = document.querySelector(`#${modalId} form`);
+            if (form) form.reset();
+        }
+
+        // Add participant
+        document.getElementById('participantForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('participantName').value.trim();
+            const phone = document.getElementById('participantPhone').value.trim();
+            const email = document.getElementById('participantEmail').value.trim();
+
+            if (!name) {
+                showAlert('يرجى إدخال اسم المشارك', 'error');
+                return;
+            }
+
+            const newParticipant = {
+                name: name,
+                phone: phone,
+                email: email,
+                role: 'participant',
+                joinedAt: new Date().toISOString()
+            };
+
+            if (!tripData.participants) {
+                tripData.participants = [];
+            }
+
+            tripData.participants.push(newParticipant);
+            saveTripData();
+            updateTripDisplay();
+            updateRecentActivities();
+            closeModal('participantModal');
+            showAlert('تم إضافة المشارك بنجاح', 'success');
+        });
+
+        // Add expense
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('expenseTitle').value.trim();
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const category = document.getElementById('expenseCategory').value;
+            const paidBy = document.getElementById('expensePaidBy').value;
+            const date = document.getElementById('expenseDate').value;
+            const notes = document.getElementById('expenseNotes').value.trim();
+
+            if (!title || !amount || !category || !paidBy || !date) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+
+            if (amount <= 0) {
+                showAlert('يجب أن يكون المبلغ أكبر من صفر', 'error');
+                return;
+            }
+
+            const newExpense = {
+                title: title,
+                amount: amount,
+                category: category,
+                paidBy: paidBy,
+                date: date,
+                notes: notes,
+                createdAt: new Date().toISOString()
+            };
+
+            if (!tripData.expenses) {
+                tripData.expenses = [];
+            }
+
+            tripData.expenses.push(newExpense);
+            saveTripData();
+            updateTripDisplay();
+            updateRecentActivities();
+            closeModal('expenseModal');
+            showAlert('تم إضافة المصروف بنجاح', 'success');
+        });
+
+        // Remove participant
+        function removeParticipant(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المشارك؟')) {
+                tripData.participants.splice(index, 1);
+                saveTripData();
+                updateTripDisplay();
+                showAlert('تم حذف المشارك بنجاح', 'success');
+            }
+        }
+
+        // Remove expense
+        function removeExpense(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المصروف؟')) {
+                tripData.expenses.splice(index, 1);
+                saveTripData();
+                updateTripDisplay();
+                updateRecentActivities();
+                showAlert('تم حذف المصروف بنجاح', 'success');
+            }
+        }
+
+        // Update trip settings
+        function updateTripSettings() {
+            const tripName = document.getElementById('settingsTripName').value.trim();
+            const destination = document.getElementById('settingsDestination').value.trim();
+            const description = document.getElementById('settingsDescription').value.trim();
+            const startDate = document.getElementById('settingsStartDate').value;
+            const endDate = document.getElementById('settingsEndDate').value;
+            const budget = parseFloat(document.getElementById('settingsBudget').value);
+
+            if (tripName) tripData.tripName = tripName;
+            if (destination) tripData.destination = destination;
+            if (description) tripData.description = description;
+            if (startDate) tripData.startDate = startDate;
+            if (endDate) tripData.endDate = endDate;
+            if (budget && budget > 0) tripData.budget = budget;
+
+            saveTripData();
+            updateTripDisplay();
+            closeModal('settingsModal');
+            showAlert('تم تحديث إعدادات الرحلة بنجاح', 'success');
+        }
+
+        // Save trip data to localStorage
+        function saveTripData() {
+            const currentTripId = localStorage.getItem('currentTrip');
+            if (currentTripId) {
+                localStorage.setItem(currentTripId, JSON.stringify(tripData));
+            }
+        }
+
+        // Utility functions
+        function formatCurrency(amount) {
+            const currency = tripData.currency || 'TRY';
+            const localeMap = {
+                'TRY': 'tr-TR',
+                'USD': 'en-US',
+                'EUR': 'de-DE',
+                'SAR': 'ar-SA',
+                'AED': 'ar-AE'
+            };
+            const locale = localeMap[currency] || 'tr-TR';
+            
+            return new Intl.NumberFormat(locale, {
+                style: 'currency',
+                currency: currency,
+                minimumFractionDigits: 0
+            }).format(amount || 0);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function setTodayAsDefault() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expenseDate').value = today;
+        }
+
+        function showAlert(message, type) {
+            // Create alert element
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} fixed top-4 right-4 z-50 max-w-sm`;
+            alert.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="mr-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(alert);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Toggle favorite status
+        function toggleFavorite() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                showAlert('يرجى تسجيل الدخول لحفظ الرحلات في المفضلة', 'error');
+                return;
+            }
+            
+            const userData = JSON.parse(currentUser);
+            const userTripsKey = `userTrips_${userData.username}`;
+            let userTrips = JSON.parse(localStorage.getItem(userTripsKey) || '[]');
+            
+            const tripIndex = userTrips.findIndex(trip => trip.id === tripData.id);
+            
+            if (tripIndex === -1) {
+                // Trip not in user's list, add it
+                const userTrip = {
+                    ...tripData,
+                    isFavorite: true,
+                    lastViewed: new Date().toISOString(),
+                    viewCount: 1
+                };
+                userTrips.push(userTrip);
+                showAlert('تم إضافة الرحلة إلى المفضلة', 'success');
+            } else {
+                // Toggle favorite status
+                userTrips[tripIndex].isFavorite = !userTrips[tripIndex].isFavorite;
+                userTrips[tripIndex].lastViewed = new Date().toISOString();
+                userTrips[tripIndex].viewCount = (userTrips[tripIndex].viewCount || 0) + 1;
+                
+                const message = userTrips[tripIndex].isFavorite ? 
+                    'تم إضافة الرحلة إلى المفضلة' : 'تم إزالة الرحلة من المفضلة';
+                showAlert(message, 'success');
+            }
+            
+            localStorage.setItem(userTripsKey, JSON.stringify(userTrips));
+            updateFavoriteButton();
+        }
+        
+        // Update favorite button appearance
+        function updateFavoriteButton() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) return;
+            
+            const userData = JSON.parse(currentUser);
+            const userTripsKey = `userTrips_${userData.username}`;
+            const userTrips = JSON.parse(localStorage.getItem(userTripsKey) || '[]');
+            
+            const trip = userTrips.find(trip => trip.id === tripData.id);
+            const isFavorite = trip && trip.isFavorite;
+            
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            const favoriteIcon = document.getElementById('favoriteIcon');
+            const favoriteText = document.getElementById('favoriteText');
+            
+            if (isFavorite) {
+                favoriteBtn.classList.remove('btn-secondary');
+                favoriteBtn.classList.add('btn-primary');
+                favoriteIcon.setAttribute('fill', 'currentColor');
+                favoriteText.textContent = 'إزالة من المفضلة';
+            } else {
+                favoriteBtn.classList.remove('btn-primary');
+                favoriteBtn.classList.add('btn-secondary');
+                favoriteIcon.setAttribute('fill', 'none');
+                favoriteText.textContent = 'إضافة للمفضلة';
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

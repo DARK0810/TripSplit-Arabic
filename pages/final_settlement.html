@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسوية النهائية - TripSplit</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/enhanced-ui.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .payment-method-card {
+            transition: all 0.3s ease;
+        }
+        .payment-method-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .payment-method-card.selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .stc-pay-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+        }
+        .bank-transfer-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .cash-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        .settlement-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .qr-code-container {
+            background: radial-gradient(circle, #ffffff 0%, #f8fafc 100%);
+        }
+        .payment-status-pending {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+        .payment-status-completed {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .payment-status-failed {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-arabic">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="backBtn" class="ml-4 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-arrow-right text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">التسوية النهائية</h1>
+                        <p class="text-sm text-gray-600">رحلة العمرة - رمضان 2024</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="shareSettlementBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-share-alt ml-1"></i>مشاركة التسوية
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 space-x-reverse p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">أحمد محمد</span>
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userMenu" class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الملف الشخصي</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الإعدادات</a>
+                            <hr class="my-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Settlement Summary -->
+        <div class="settlement-summary text-white rounded-xl p-6 mb-8 animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="totalAmount">12,450</div>
+                    <div class="text-sm opacity-90">إجمالي المصاريف (ريال)</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="totalParticipants">8</div>
+                    <div class="text-sm opacity-90">عدد المشاركين</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="pendingPayments">3</div>
+                    <div class="text-sm opacity-90">دفعات معلقة</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="completedPayments">5</div>
+                    <div class="text-sm opacity-90">دفعات مكتملة</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Settlement Details -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Participants Settlement -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center ml-3">
+                                <i class="fas fa-users text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900">تسوية المشاركين</h2>
+                                <p class="text-sm text-gray-600">حالة الدفع لكل مشارك</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button id="sendRemindersBtn" class="px-3 py-1 text-sm bg-yellow-100 text-yellow-800 rounded-lg hover:bg-yellow-200 transition-colors">
+                                <i class="fas fa-bell ml-1"></i>إرسال تذكير
+                            </button>
+                            <button id="exportSettlementBtn" class="px-3 py-1 text-sm bg-green-100 text-green-800 rounded-lg hover:bg-green-200 transition-colors">
+                                <i class="fas fa-download ml-1"></i>تصدير
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Participants List -->
+                    <div class="space-y-4" id="participantsList">
+                        <!-- Participants will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center ml-3">
+                            <i class="fas fa-credit-card text-green-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-gray-900">طرق الدفع المتاحة</h2>
+                            <p class="text-sm text-gray-600">اختر طريقة الدفع المناسبة</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- STC Pay -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 cursor-pointer" data-method="stc-pay">
+                            <div class="stc-pay-gradient text-white rounded-lg p-4 mb-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-mobile-alt text-white"></i>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold">STC Pay</div>
+                                        <div class="text-xs opacity-90">دفع فوري</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-2">الدفع عبر تطبيق STC Pay</div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-green-600 font-medium">فوري</span>
+                                <span class="text-gray-500">رسوم: مجاني</span>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 cursor-pointer" data-method="bank-transfer">
+                            <div class="bank-transfer-gradient text-white rounded-lg p-4 mb-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-university text-white"></i>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold">تحويل بنكي</div>
+                                        <div class="text-xs opacity-90">1-2 يوم عمل</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-2">التحويل المباشر للحساب البنكي</div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-blue-600 font-medium">آمن</span>
+                                <span class="text-gray-500">رسوم: مجاني</span>
+                            </div>
+                        </div>
+
+                        <!-- Cash -->
+                        <div class="payment-method-card border-2 border-gray-200 rounded-xl p-4 cursor-pointer" data-method="cash">
+                            <div class="cash-gradient text-white rounded-lg p-4 mb-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-money-bill-wave text-white"></i>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold">نقدي</div>
+                                        <div class="text-xs opacity-90">تسليم مباشر</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-2">الدفع النقدي المباشر</div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-orange-600 font-medium">تقليدي</span>
+                                <span class="text-gray-500">رسوم: مجاني</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Actions Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إجراءات سريعة</h3>
+                    <div class="space-y-3">
+                        <button id="markAllPaidBtn" class="w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-check-double ml-2"></i>
+                            تمييز الكل كمدفوع
+                        </button>
+                        
+                        <button id="generateReportBtn" class="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-file-pdf ml-2"></i>
+                            تقرير التسوية
+                        </button>
+                        
+                        <button id="sendWhatsAppBtn" class="w-full px-4 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                            <i class="fab fa-whatsapp ml-2"></i>
+                            إرسال عبر واتساب
+                        </button>
+                        
+                        <button id="scheduleRemindersBtn" class="w-full px-4 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-clock ml-2"></i>
+                            جدولة التذكيرات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">ملخص الدفعات</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-check text-green-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">مكتملة</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-green-600">8,200 ريال</div>
+                                <div class="text-xs text-gray-500">5 دفعات</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-clock text-yellow-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">معلقة</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-yellow-600">4,250 ريال</div>
+                                <div class="text-xs text-gray-500">3 دفعات</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-times text-red-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">فاشلة</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-red-600">0 ريال</div>
+                                <div class="text-xs text-gray-500">0 دفعات</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-900">المجموع</span>
+                            <span class="text-lg font-bold text-gray-900">12,450 ريال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">النشاط الأخير</h3>
+                    <div class="space-y-3" id="recentActivity">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900" id="paymentModalTitle">تأكيد الدفع</h3>
+                <button id="closePaymentModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="paymentModalContent">
+                <!-- Payment content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrCodeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-sm mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">رمز QR للدفع</h3>
+                <button id="closeQRModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="qr-code-container p-6 rounded-lg mb-4">
+                    <div id="qrCodeContainer" class="w-48 h-48 mx-auto bg-gray-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-qrcode text-6xl text-gray-400"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">امسح الرمز باستخدام تطبيق STC Pay</p>
+                <div class="text-lg font-bold text-gray-900 mb-2" id="qrAmount">1,556 ريال</div>
+                <div class="text-sm text-gray-600" id="qrParticipant">سارة أحمد</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Settlement Modal -->
+    <div id="shareModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">مشاركة التسوية</h3>
+                <button id="closeShareModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <button class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors flex items-center">
+                    <i class="fab fa-whatsapp text-green-500 text-xl ml-3"></i>
+                    <div class="text-right">
+                        <div class="font-medium text-gray-900">واتساب</div>
+                        <div class="text-sm text-gray-600">مشاركة عبر واتساب</div>
+                    </div>
+                </button>
+                
+                <button class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors flex items-center">
+                    <i class="fas fa-envelope text-blue-500 text-xl ml-3"></i>
+                    <div class="text-right">
+                        <div class="font-medium text-gray-900">البريد الإلكتروني</div>
+                        <div class="text-sm text-gray-600">إرسال عبر الإيميل</div>
+                    </div>
+                </button>
+                
+                <button class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors flex items-center">
+                    <i class="fas fa-link text-purple-500 text-xl ml-3"></i>
+                    <div class="text-right">
+                        <div class="font-medium text-gray-900">نسخ الرابط</div>
+                        <div class="text-sm text-gray-600">نسخ رابط التسوية</div>
+                    </div>
+                </button>
+                
+                <button class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors flex items-center">
+                    <i class="fas fa-file-pdf text-red-500 text-xl ml-3"></i>
+                    <div class="text-right">
+                        <div class="font-medium text-gray-900">تصدير PDF</div>
+                        <div class="text-sm text-gray-600">تحميل كملف PDF</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <script src="../js/final-settlement.js"></script>
+    <script src="../js/ui-enhancements.js"></script>
+    <script src="../js/performance-security.js"></script>
+</body>
+</html>

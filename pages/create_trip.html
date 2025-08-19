@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء رحلة جديدة - TripSplit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        body { font-family: 'Cairo', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .template-card { border: 2px solid transparent; transition: all 0.3s ease; }
+        .template-card.selected { border-color: #667eea; background: linear-gradient(135deg, #667eea10, #764ba210); }
+        .step-indicator { position: relative; }
+        .step-indicator::after { content: ''; position: absolute; top: 50%; right: -20px; width: 40px; height: 2px; background: #e5e7eb; }
+        .step-indicator.active::after { background: #667eea; }
+        .step-indicator:last-child::after { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-purple-600">TripSplit</a>
+                </div>
+                <div class="hidden md:flex space-x-reverse space-x-8">
+                    <a href="../index.html" class="text-gray-700 hover:text-purple-600 transition-colors">الرئيسية</a>
+                    <a href="features.html" class="text-gray-700 hover:text-purple-600 transition-colors">المميزات</a>
+                    <a href="how_it_works.html" class="text-gray-700 hover:text-purple-600 transition-colors">كيف يعمل</a>
+                    <a href="calculator.html" class="text-gray-700 hover:text-purple-600 transition-colors">الحاسبة</a>
+                    <a href="my_trips.html" class="text-gray-700 hover:text-purple-600 transition-colors">رحلاتي</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Steps -->
+    <div class="bg-white py-6 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-center space-x-reverse space-x-8">
+                <div class="step-indicator active flex items-center">
+                    <div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+                    <span class="mr-2 text-purple-600 font-semibold">اختيار القالب</span>
+                </div>
+                <div class="step-indicator flex items-center">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">2</div>
+                    <span class="mr-2 text-gray-500">تفاصيل الرحلة</span>
+                </div>
+                <div class="step-indicator flex items-center">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">3</div>
+                    <span class="mr-2 text-gray-500">الإعدادات</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Step 1: Template Selection -->
+        <div id="step1" class="step-content">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">اختر قالب رحلتك</h1>
+                <p class="text-gray-600 text-lg">اختر القالب المناسب لنوع رحلتك لتحصل على تجربة مخصصة</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <!-- Umrah Template -->
+                <div class="template-card bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" data-template="umrah">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-kaaba text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">رحلة عمرة</h3>
+                        <p class="text-gray-600 mb-4">قالب مخصص للرحلات الدينية مع مراعاة أوقات الصلاة والأنشطة الروحانية</p>
+                        <div class="text-sm text-gray-500">
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-clock ml-2"></i>
+                                <span>تتبع أوقات الصلاة</span>
+                            </div>
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-map-marker-alt ml-2"></i>
+                                <span>أماكن مقدسة</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-users ml-2"></i>
+                                <span>مجموعات كبيرة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Trip Template -->
+                <div class="template-card bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" data-template="family">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-home text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">رحلة عائلية</h3>
+                        <p class="text-gray-600 mb-4">قالب مثالي للرحلات العائلية مع مراعاة احتياجات جميع أفراد العائلة</p>
+                        <div class="text-sm text-gray-500">
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-child ml-2"></i>
+                                <span>أنشطة للأطفال</span>
+                            </div>
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-utensils ml-2"></i>
+                                <span>وجبات عائلية</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-bed ml-2"></i>
+                                <span>إقامة مريحة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekend Trip Template -->
+                <div class="template-card bg-white rounded-xl p-6 shadow-lg card-hover cursor-pointer" data-template="weekend">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mountain text-orange-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">رحلة نهاية الأسبوع</h3>
+                        <p class="text-gray-600 mb-4">قالب سريع للرحلات القصيرة والاستكشاف المحلي</p>
+                        <div class="text-sm text-gray-500">
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-car ml-2"></i>
+                                <span>رحلات قصيرة</span>
+                            </div>
+                            <div class="flex items-center justify-center mb-1">
+                                <i class="fas fa-camera ml-2"></i>
+                                <span>استكشاف محلي</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-clock ml-2"></i>
+                                <span>مرونة في الوقت</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button id="nextStep1" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    التالي: تفاصيل الرحلة
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Trip Details -->
+        <div id="step2" class="step-content hidden">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">تفاصيل الرحلة</h1>
+                <p class="text-gray-600 text-lg">أدخل المعلومات الأساسية لرحلتك</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <form id="tripDetailsForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">اسم الرحلة *</label>
+                        <input type="text" id="tripName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="مثال: رحلة العائلة إلى جدة" required>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">تاريخ البداية *</label>
+                            <input type="date" id="startDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">تاريخ النهاية *</label>
+                            <input type="date" id="endDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">الوجهة *</label>
+                        <input type="text" id="destination" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="مثال: جدة، المملكة العربية السعودية" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">وصف الرحلة</label>
+                        <textarea id="tripDescription" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="اكتب وصفاً مختصراً عن الرحلة والأنشطة المخططة..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">العملة المحلية</label>
+                        <select id="currency" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="SAR">ريال سعودي (SAR)</option>
+                            <option value="AED">درهم إماراتي (AED)</option>
+                            <option value="KWD">دينار كويتي (KWD)</option>
+                            <option value="QAR">ريال قطري (QAR)</option>
+                            <option value="BHD">دينار بحريني (BHD)</option>
+                            <option value="OMR">ريال عماني (OMR)</option>
+                            <option value="JOD">دينار أردني (JOD)</option>
+                            <option value="EGP">جنيه مصري (EGP)</option>
+                            <option value="USD">دولار أمريكي (USD)</option>
+                            <option value="EUR">يورو (EUR)</option>
+                        </select>
+                    </div>
+                </form>
+
+                <div class="flex justify-between mt-8">
+                    <button id="backStep2" class="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-arrow-right ml-2"></i>
+                        السابق
+                    </button>
+                    <button id="nextStep2" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                        التالي: الإعدادات
+                        <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Settings -->
+        <div id="step3" class="step-content hidden">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">إعدادات الرحلة</h1>
+                <p class="text-gray-600 text-lg">اختر الإعدادات المناسبة لرحلتك</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-6">
+                <!-- Expense Categories -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">فئات المصاريف</h3>
+                    <div class="grid grid-cols-2 gap-3" id="expenseCategories">
+                        <!-- Categories will be populated based on template -->
+                    </div>
+                </div>
+
+                <!-- Cultural Settings -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">الإعدادات الثقافية</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="prayerTimes" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                            <span class="mr-3">تفعيل تذكير أوقات الصلاة</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="giftHandling" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                            <span class="mr-3">تفعيل إدارة الهدايا والكرم</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="familyDynamics" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                            <span class="mr-3">مراعاة ديناميكيات العائلة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إعدادات الخصوصية</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">من يمكنه رؤية تفاصيل المصاريف؟</label>
+                            <select id="expenseVisibility" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="all">جميع المشاركين</option>
+                                <option value="organizers">المنظمون فقط</option>
+                                <option value="reviewers">المراجعون والمنظمون</option>
+                            </select>
+                        </div>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allowGuestInvites" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                            <span class="mr-3">السماح للمشاركين بدعوة أشخاص آخرين</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-8">
+                    <button id="backStep3" class="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-arrow-right ml-2"></i>
+                        السابق
+                    </button>
+                    <button id="createTrip" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        <i class="fas fa-plus ml-2"></i>
+                        إنشاء الرحلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">تم إنشاء الرحلة بنجاح!</h3>
+            <p class="text-gray-600 mb-6">يمكنك الآن دعوة المشاركين وبدء إدارة المصاريف</p>
+            <div class="space-y-3">
+                <button id="inviteParticipants" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                    دعوة المشاركين
+                </button>
+                <button id="goToTrip" class="w-full bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                    الذهاب إلى الرحلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/create-trip.js"></script>
+</body>
+</html>

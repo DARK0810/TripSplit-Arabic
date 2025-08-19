@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إنشاء رحلة جديدة - TripSplit</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <script src="../js/user-manager.js"></script>
+    <style>
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .card-elevated {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card-elevated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .form-group.focused label {
+            color: #2196F3;
+            transform: translateY(-2px);
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+        
+        .input-field:focus {
+            background-color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-primary:disabled::before {
+            display: none;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-elevated {
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .card-elevated:nth-child(2) { animation-delay: 0.1s; }
+        .card-elevated:nth-child(3) { animation-delay: 0.2s; }
+        .card-elevated:nth-child(4) { animation-delay: 0.3s; }
+        .card-elevated:nth-child(5) { animation-delay: 0.4s; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripsplit7589back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background font-noto text-text-primary">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <nav class="px-4 sm:px-6 lg:px-8">
+            <div class="header-centered h-16">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="homepage.html" class="logo-link">
+                        <svg class="h-8 w-8 text-primary ml-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20 10H28L22 16L24 24L16 20L8 24L10 16L4 10H12L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-cairo font-bold text-gradient-primary">TripSplit</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="nav-links hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">الرئيسية</a>
+                    <a href="product_features.html" class="text-text-secondary hover:text-primary transition-colors">المميزات</a>
+                    <a href="how_it_works.html" class="text-text-secondary hover:text-primary transition-colors">كيف يعمل</a>
+                    <a href="trip-calculator.html" class="text-text-secondary hover:text-primary transition-colors">الحاسبة</a>
+                    <a href="my-trips.html" class="text-text-secondary hover:text-primary transition-colors">رحلاتي</a>
+                </div>
+                
+                <!-- User Profile Section will be inserted here by user-manager.js -->
+                <div class="user-section">
+                    <!-- Back Button -->
+                    <div class="flex items-center space-x-reverse space-x-4">
+                        <button onclick="window.history.back()" class="border border-primary text-primary px-4 py-2 rounded-button font-cairo font-medium hover:bg-primary hover:text-white transition-all duration-300">
+                            <svg class="w-4 h-4 ml-2 inline-block" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/>
+                            </svg>
+                            رجوع
+                        </button>
+                        <button class="md:hidden p-2">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-bl from-primary-50 to-white overflow-hidden py-12">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl lg:text-4xl font-amiri font-bold text-primary mb-4">
+                إنشاء رحلة جديدة
+            </h1>
+            <p class="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
+                ابدأ رحلتك الجديدة وادع أصدقاءك لتقسيم المصاريف بعدالة وشفافية
+            </p>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container max-w-md mx-auto">
+                <div class="progress-bar" style="width: 0%;"></div>
+            </div>
+            <p class="progress-text text-sm text-text-secondary mt-2">أكمل جميع الحقول المطلوبة لإنشاء رحلتك</p>
+        </div>
+    </section>
+
+    <!-- Trip Creation Form -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <form id="createTripForm" class="space-y-8">
+                <!-- Basic Trip Information -->
+                <div class="card-elevated p-8 bg-white">
+                    <h2 class="text-2xl font-cairo font-bold text-primary mb-6 flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3 text-white font-bold text-sm">١</div>
+                        معلومات أساسية
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="tripName">
+                                اسم الرحلة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="tripName" name="tripName" class="input-field w-full" placeholder="مثال: رحلة العائلة لدبي ٢٠٢٥" required />
+                            <p class="text-sm text-text-secondary mt-1">اختر اسماً واضحاً يسهل على المشاركين تذكره</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="startDate">
+                                تاريخ البداية <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="startDate" name="startDate" class="input-field w-full" required />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="endDate">
+                                تاريخ النهاية <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="endDate" name="endDate" class="input-field w-full" required />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="currency">
+                                العملة الأساسية <span class="text-red-500">*</span>
+                            </label>
+                            <select id="currency" name="currency" class="input-field w-full" required>
+                                <option value>اختر العملة</option>
+                                <option value="TRY" selected>الليرة التركية (₺)</option>
+                                <option value="SAR">الريال السعودي (ر.س)</option>
+                                <option value="AED">الدرهم الإماراتي (د.إ)</option>
+                                <option value="KWD">الدينار الكويتي (د.ك)</option>
+                                <option value="QAR">الريال القطري (ر.ق)</option>
+                                <option value="OMR">الريال العماني (ر.ع)</option>
+                                <option value="BHD">الدينار البحريني (د.ب)</option>
+                                <option value="JOD">الدينار الأردني (د.أ)</option>
+                                <option value="USD">الدولار الأمريكي ($)</option>
+                                <option value="EUR">اليورو (€)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="tripType">
+                                نوع الرحلة
+                            </label>
+                            <select id="tripType" name="tripType" class="input-field w-full">
+                                <option value>اختر نوع الرحلة</option>
+                                <option value="family">رحلة عائلية</option>
+                                <option value="friends">رحلة الأصدقاء</option>
+                                <option value="business">رحلة عمل</option>
+                                <option value="religious">رحلة دينية - عمرة/حج</option>
+                                <option value="wedding">رحلة زفاف/شهر عسل</option>
+                                <option value="graduation">رحلة تخرج</option>
+                                <option value="weekend">عطلة نهاية الأسبوع</option>
+                                <option value="adventure">رحلة مغامرة</option>
+                                <option value="cultural">رحلة ثقافية</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="destination">
+                                الوجهة الرئيسية <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="destination" name="destination" class="input-field w-full" placeholder="مثال: دبي، الإمارات العربية المتحدة" required />
+                            <p class="text-sm text-text-secondary mt-1">المدينة أو البلد الذي ستسافرون إليه</p>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="description">
+                                وصف الرحلة (اختياري)
+                            </label>
+                            <textarea id="description" name="description" rows="3" class="input-field w-full" placeholder="وصف مختصر عن الرحلة والأنشطة المخططة..."></textarea>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="organizer">
+                                اسم منظم الرحلة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="organizer" name="organizer" class="input-field w-full" placeholder="اسمك الكامل" required />
+                            <p class="text-sm text-text-secondary mt-1">سيظهر هذا الاسم للمشاركين كمنظم للرحلة</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="organizerPhone">
+                                رقم الهاتف <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="organizerPhone" name="organizerPhone" class="input-field w-full" placeholder="+90 531 333 1198" value="+90 " required />
+                            <p class="text-sm text-text-secondary mt-1">لإرسال الإشعارات والتواصل مع المشاركين</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="organizerEmail">
+                                البريد الإلكتروني (اختياري)
+                            </label>
+                            <input type="email" id="organizerEmail" name="organizerEmail" class="input-field w-full" placeholder="example@email.com" />
+                            <p class="text-sm text-text-secondary mt-1">للحصول على تقارير مفصلة عن الرحلة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Participants -->  
+                <div class="card-elevated p-8 bg-white">
+                    <h2 class="text-2xl font-cairo font-bold text-primary mb-6 flex items-center">
+                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-3 text-white font-bold text-sm">٢</div>
+                        المشاركون في الرحلة
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-4">
+                                أسماء المشاركين (اختياري)
+                            </label>
+                            <p class="text-sm text-text-secondary mb-4">يمكنك إضافة أسماء المشاركين المؤكدين، أو تركها فارغة وإضافتهم لاحقاً</p>
+                            
+                            <div id="participantsList" class="space-y-3">
+                                <div class="participant-input flex items-center gap-3">
+                                    <input type="text" name="participants[]" class="input-field flex-1" placeholder="اسم المشارك الأول" />
+                                    <button type="button" onclick="removeParticipant(this)" class="text-red-500 hover:text-red-700 p-2" style="display: none;">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="button" onclick="addParticipant()" class="mt-4 flex items-center gap-2 text-primary hover:text-primary-dark font-medium">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                </svg>
+                                إضافة مشارك آخر
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget & Expense Categories -->
+                <div class="card-elevated p-8 bg-white">
+                    <h2 class="text-2xl font-cairo font-bold text-primary mb-6 flex items-center">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-3 text-white font-bold text-sm">٣</div>
+                        الميزانية والفئات
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2" for="budget">
+                                    الميزانية المتوقعة (اختياري)
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="budget" name="budget" class="input-field w-full pl-12" placeholder="٠" />
+                                    <span id="currencySymbol" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₺</span>
+                                </div>
+                                <p class="text-sm text-text-secondary mt-1">يمكن تحديث هذا الرقم لاحقاً</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">
+                                    العدد المتوقع للمشاركين <span class="text-red-500">*</span>
+                                </label>
+                                <input type="number" id="expectedParticipants" name="expectedParticipants" class="input-field w-full" placeholder="٤" min="2" max="50" required />
+                                <p class="text-sm text-text-secondary mt-1">يمكن دعوة المزيد لاحقاً</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Methods -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2" for="splitMethod">
+                                    طريقة التقسيم الافتراضية
+                                </label>
+                                <select id="splitMethod" name="splitMethod" class="input-field w-full">
+                                    <option value="equal">تقسيم متساوي</option>
+                                    <option value="percentage">حسب النسبة المئوية</option>
+                                    <option value="amount">حسب المبلغ المحدد</option>
+                                    <option value="custom">تقسيم مخصص</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2" for="defaultPaymentMethod">
+                                    طريقة الدفع المفضلة
+                                </label>
+                                <select id="defaultPaymentMethod" name="defaultPaymentMethod" class="input-field w-full">
+                                    <option value="cash">نقداً</option>
+                                    <option value="bank_transfer">تحويل بنكي</option>
+                                    <option value="stc_pay">STC Pay</option>
+                                    <option value="apple_pay">Apple Pay</option>
+                                    <option value="mada">مدى</option>
+                                    <option value="visa">فيزا</option>
+                                    <option value="mastercard">ماستركارد</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Expense Categories -->
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-4">
+                                فئات المصاريف المتوقعة <span class="text-red-500">*</span>
+                            </label>
+                            <div class="grid md:grid-cols-3 gap-3">
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="accommodation" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                                            <path d="M3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                                        </svg>
+                                        <span class="text-sm">الإقامة</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="transport" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                                            <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3z"/>
+                                        </svg>
+                                        <span class="text-sm">المواصلات</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="food" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                                            <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v8a1 1 0 001 1h2a1 1 0 001-1V8a1 1 0 00-1-1h-2z"/>
+                                        </svg>
+                                        <span class="text-sm">الطعام والشراب</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="activities" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z"/>
+                                        </svg>
+                                        <span class="text-sm">الأنشطة والجولات</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="shopping" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z"/>
+                                            <path d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"/>
+                                        </svg>
+                                        <span class="text-sm">التسوق والهدايا</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="emergencies" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                                        </svg>
+                                        <span class="text-sm">حالات الطوارئ</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="tips" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z"/>
+                                        </svg>
+                                        <span class="text-sm">البقشيش والإكراميات</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="categories" value="insurance" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                    <div class="flex items-center">
+                                        <svg class="w-4 h-4 text-text-secondary ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                                        </svg>
+                                        <span class="text-sm">التأمين والحماية</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy & Settings -->
+                <div class="card-elevated p-8 bg-white">
+                    <h2 class="text-2xl font-cairo font-bold text-primary mb-6 flex items-center">
+                        <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-3 text-white font-bold text-sm">٤</div>
+                        إعدادات الخصوصية
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-4">
+                                من يمكنه رؤية تفاصيل الرحلة؟
+                            </label>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="radio" name="privacy" value="participants_only" class="text-primary focus:ring-primary" checked />
+                                    <div>
+                                        <div class="font-medium text-text-primary">المشاركون فقط</div>
+                                        <div class="text-sm text-text-secondary">فقط الأشخاص المدعوون يمكنهم رؤية التفاصيل</div>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                    <input type="radio" name="privacy" value="friends_of_friends" class="text-primary focus:ring-primary" />
+                                    <div>
+                                        <div class="font-medium text-text-primary">أصدقاء المشاركين</div>
+                                        <div class="text-sm text-text-secondary">يمكن للمشاركين دعوة أصدقائهم</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="whatsapp_notifications" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                <div>
+                                    <div class="font-medium text-text-primary">تفعيل إشعارات واتساب</div>
+                                    <div class="text-sm text-text-secondary">إرسال التحديثات والتذكيرات عبر واتساب</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="auto_split" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                <div>
+                                    <div class="font-medium text-text-primary">التقسيم التلقائي</div>
+                                    <div class="text-sm text-text-secondary">تقسيم المصاريف تلقائياً على جميع المشاركين</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="receipt_required" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                <div>
+                                    <div class="font-medium text-text-primary">طلب الإيصالات</div>
+                                    <div class="text-sm text-text-secondary">يجب إرفاق إيصال مع كل مصروف</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="approval_required" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                <div>
+                                    <div class="font-medium text-text-primary">موافقة المنظم مطلوبة</div>
+                                    <div class="text-sm text-text-secondary">يجب موافقة المنظم على المصاريف قبل إضافتها</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="currency_conversion" class="rounded border-gray-300 text-primary focus:ring-primary" checked />
+                                <div>
+                                    <div class="font-medium text-text-primary">تحويل العملات التلقائي</div>
+                                    <div class="text-sm text-text-secondary">تحويل المصاريف بعملات مختلفة إلى العملة الأساسية</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-reverse space-x-2 cursor-pointer">
+                                <input type="checkbox" name="settings" value="expense_limit" class="rounded border-gray-300 text-primary focus:ring-primary" />
+                                <div>
+                                    <div class="font-medium text-text-primary">حد أقصى للمصروف الواحد</div>
+                                    <div class="text-sm text-text-secondary">تحديد حد أقصى لقيمة المصروف الواحد</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div id="expenseLimitSection" class="hidden mt-4 p-4 bg-gray-50 rounded-lg">
+                            <label class="block text-sm font-medium text-text-primary mb-2" for="maxExpenseAmount">
+                                الحد الأقصى للمصروف الواحد
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="maxExpenseAmount" name="maxExpenseAmount" class="input-field w-full pl-12" placeholder="1000" />
+                                <span id="maxExpenseCurrencySymbol" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₺</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button type="submit" class="btn-primary text-lg px-8 py-4">
+                        <svg class="w-5 h-5 ml-2 inline-block" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2L13 8H19L14 12L16 18L10 14L4 18L6 12L1 8H7L10 2Z"/>
+                        </svg>
+                        إنشاء الرحلة
+                    </button>
+                    <button type="button" onclick="window.history.back()" class="border-2 border-primary text-primary px-8 py-4 rounded-button font-cairo font-semibold text-lg hover:bg-primary hover:text-white transition-all duration-300">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <svg class="h-8 w-8 text-accent ml-2" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 2L20 10H28L22 16L24 24L16 20L8 24L10 16L4 10H12L16 2Z"/>
+                    <circle cx="16" cy="16" r="3" fill="white"/>
+                </svg>
+                <span class="text-xl font-cairo font-bold">TripSplit</span>
+            </div>
+            <p class="text-primary-200">© ٢٠٢٥ TripSplit. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full text-center">
+            <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-xl font-cairo font-bold text-primary mb-4">تم إنشاء الرحلة بنجاح!</h3>
+            <p class="text-text-secondary mb-6">يمكنك الآن دعوة أصدقائك وبدء إضافة المصاريف</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="shareTrip()" class="btn-primary flex-1">
+                    <svg class="w-4 h-4 ml-2 inline-block" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"/>
+                    </svg>
+                    مشاركة الرحلة
+                </button>
+                <button onclick="goToTrip()" class="border border-primary text-primary px-6 py-3 rounded-button font-cairo font-semibold flex-1 hover:bg-primary hover:text-white transition-all duration-300">
+                    عرض الرحلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Currency symbols mapping
+        const currencySymbols = {
+            'TRY': '₺',
+            'SAR': 'ر.س',
+            'AED': 'د.إ',
+            'KWD': 'د.ك',
+            'QAR': 'ر.ق',
+            'OMR': 'ر.ع',
+            'BHD': 'د.ب',
+            'JOD': 'د.أ',
+            'USD': '$',
+            'EUR': '€'
+        };
+
+        // Update currency symbol when currency changes
+        document.getElementById('currency').addEventListener('change', function() {
+            const currencySymbol = document.getElementById('currencySymbol');
+            const maxExpenseCurrencySymbol = document.getElementById('maxExpenseCurrencySymbol');
+            const symbol = currencySymbols[this.value] || '₺';
+            currencySymbol.textContent = symbol;
+            maxExpenseCurrencySymbol.textContent = symbol;
+        });
+        
+        // Show/hide expense limit section
+        document.querySelector('input[value="expense_limit"]').addEventListener('change', function() {
+            const expenseLimitSection = document.getElementById('expenseLimitSection');
+            if (this.checked) {
+                expenseLimitSection.classList.remove('hidden');
+            } else {
+                expenseLimitSection.classList.add('hidden');
+            }
+        });
+        
+        // Phone number validation with Turkish format
+        document.getElementById('organizerPhone').addEventListener('input', function() {
+            let value = this.value;
+            
+            // Remove all non-digits except the + at the beginning
+            let digitsOnly = value.replace(/[^\d+]/g, '');
+            
+            // If user tries to delete the +90 prefix, restore it
+            if (!digitsOnly.startsWith('+90')) {
+                // Extract only the digits after removing +90
+                let phoneDigits = digitsOnly.replace(/^\+?90?/, '');
+                // Limit to 10 digits for Turkish mobile numbers
+                phoneDigits = phoneDigits.substring(0, 10);
+                this.value = '+90 ' + phoneDigits;
+            } else {
+                // Format the number with spaces for better readability
+                let phoneDigits = digitsOnly.substring(3); // Remove +90
+                phoneDigits = phoneDigits.substring(0, 10); // Limit to 10 digits
+                
+                // Format as +90 XXX XXX XXXX
+                if (phoneDigits.length > 6) {
+                    this.value = '+90 ' + phoneDigits.substring(0, 3) + ' ' + phoneDigits.substring(3, 6) + ' ' + phoneDigits.substring(6);
+                } else if (phoneDigits.length > 3) {
+                    this.value = '+90 ' + phoneDigits.substring(0, 3) + ' ' + phoneDigits.substring(3);
+                } else {
+                    this.value = '+90 ' + phoneDigits;
+                }
+            }
+        });
+        
+        // Prevent deletion of +90 prefix
+        document.getElementById('organizerPhone').addEventListener('keydown', function(e) {
+            const cursorPosition = this.selectionStart;
+            const value = this.value;
+            
+            // Prevent deletion of +90 prefix
+            if ((e.key === 'Backspace' || e.key === 'Delete') && cursorPosition <= 4) {
+                e.preventDefault();
+            }
+        });
+        
+        // Email validation
+        document.getElementById('organizerEmail').addEventListener('blur', function() {
+            const email = this.value;
+            if (email && !isValidEmail(email)) {
+                this.setCustomValidity('يرجى إدخال بريد إلكتروني صحيح');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Set minimum date to today for start date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').min = today;
+
+        // Update end date minimum when start date changes
+        document.getElementById('startDate').addEventListener('change', function() {
+            const endDateInput = document.getElementById('endDate');
+            endDateInput.min = this.value;
+            
+            // Clear end date if it's before start date
+            if (endDateInput.value && endDateInput.value < this.value) {
+                endDateInput.value = '';
+            }
+        });
+
+        // Form submission
+        document.getElementById('createTripForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const tripData = {};
+            
+            // Basic form fields
+            for (let [key, value] of formData.entries()) {
+                if (key === 'categories' || key === 'settings') {
+                    if (!tripData[key]) tripData[key] = [];
+                    tripData[key].push(value);
+                } else if (key === 'participants[]') {
+                    if (!tripData.participantNames) tripData.participantNames = [];
+                    if (value.trim()) { // Only add non-empty names
+                        tripData.participantNames.push(value.trim());
+                    }
+                } else {
+                    tripData[key] = value;
+                }
+            }
+            
+            // Enhanced Validation
+            const requiredFields = {
+                tripName: 'اسم الرحلة',
+                startDate: 'تاريخ البداية',
+                endDate: 'تاريخ النهاية',
+                currency: 'العملة الأساسية',
+                destination: 'الوجهة الرئيسية',
+                organizer: 'اسم منظم الرحلة',
+                organizerPhone: 'رقم الهاتف',
+                expectedParticipants: 'العدد المتوقع للمشاركين'
+            };
+            
+            const missingFields = [];
+            for (const [field, label] of Object.entries(requiredFields)) {
+                if (!tripData[field]) {
+                    missingFields.push(label);
+                }
+            }
+            
+            if (missingFields.length > 0) {
+                alert('يرجى ملء الحقول المطلوبة التالية:\n' + missingFields.join('\n'));
+                return;
+            }
+            
+            // Validate categories selection
+            if (!tripData.categories || tripData.categories.length === 0) {
+                alert('يرجى اختيار فئة واحدة على الأقل من فئات المصاريف');
+                return;
+            }
+            
+            // Validate Turkish phone number
+            const phoneRegex = /^\+90\s\d{3}\s\d{3}\s\d{4}$/;
+            const cleanPhone = tripData.organizerPhone.replace(/\s/g, '');
+            const cleanPhoneRegex = /^\+90\d{10}$/;
+            
+            if (!phoneRegex.test(tripData.organizerPhone) && !cleanPhoneRegex.test(cleanPhone)) {
+                alert('يرجى إدخال رقم هاتف تركي صحيح (مثال: +90 531 333 1198)');
+                return;
+            }
+            
+            // Validate email if provided
+            if (tripData.organizerEmail && !isValidEmail(tripData.organizerEmail)) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            
+            // Validate expected participants
+            if (tripData.expectedParticipants < 2 || tripData.expectedParticipants > 50) {
+                alert('العدد المتوقع للمشاركين يجب أن يكون بين 2 و 50');
+                return;
+            }
+            
+            // Check if end date is after start date
+            if (new Date(tripData.endDate) <= new Date(tripData.startDate)) {
+                alert('تاريخ النهاية يجب أن يكون بعد تاريخ البداية');
+                return;
+            }
+            
+            // Store trip data (in a real app, this would be sent to server)
+            const tripId = 'trip_' + Date.now();
+            
+            // Create participants list starting with organizer
+            const participants = [{
+                id: 'current_user',
+                name: tripData.organizer || 'المنظم',
+                role: 'organizer',
+                joinedAt: new Date().toISOString()
+            }];
+            
+            // Add participant names if provided
+            if (tripData.participantNames && tripData.participantNames.length > 0) {
+                tripData.participantNames.forEach((name, index) => {
+                    participants.push({
+                        id: `participant_${index + 1}`,
+                        name: name,
+                        role: 'participant',
+                        joinedAt: new Date().toISOString()
+                    });
+                });
+            }
+            
+            const trip = {
+                id: tripId,
+                ...tripData,
+                createdAt: new Date().toISOString(),
+                createdBy: 'current_user', // In real app, get from auth
+                participants: participants,
+                expenses: [],
+                status: 'active'
+            };
+            
+            // Show loading state
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'جاري إنشاء الرحلة...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Save to localStorage (in a real app, save to database)
+                localStorage.setItem(tripId, JSON.stringify(trip));
+                localStorage.setItem('currentTrip', tripId);
+                
+                // Save to user's trips if logged in
+                saveToUserTrips(trip);
+                
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Show success modal with animation
+                const modal = document.getElementById('successModal');
+                modal.classList.remove('hidden');
+                modal.style.animation = 'fadeIn 0.3s ease-in';
+                
+                console.log('Trip created:', trip);
+            }, 1500);
+        });
+
+        // Modal functions
+        // Add form field animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add focus animations to input fields
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+                
+                // Check if field has value on load
+                if (input.value) {
+                    input.parentElement.classList.add('focused');
+                }
+            });
+            
+            // Add progress indicator
+            updateProgress();
+        });
+        
+        function updateProgress() {
+            const requiredFields = ['tripName', 'startDate', 'endDate', 'currency', 'destination', 'organizer', 'organizerPhone', 'expectedParticipants'];
+            let filledFields = 0;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && field.value) {
+                    filledFields++;
+                }
+            });
+            
+            const progress = (filledFields / requiredFields.length) * 100;
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+            }
+        }
+        
+        // Add event listeners to update progress
+        document.addEventListener('input', updateProgress);
+        document.addEventListener('change', updateProgress);
+
+        function shareTrip() {
+            const tripId = localStorage.getItem('currentTrip');
+            const shareText = `انضم إلي في رحلة ${document.getElementById('tripName').value}!\n\nاستخدم TripSplit لتقسيم المصاريف بعدالة:\n${window.location.origin}/trip/${tripId}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'TripSplit - دعوة للرحلة',
+                    text: shareText
+                });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('تم نسخ رابط الرحلة! يمكنك مشاركته مع أصدقائك');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = shareText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('تم نسخ رابط الرحلة! يمكنك مشاركته مع أصدقائك');
+            }
+        }
+
+        function goToTrip() {
+            const tripId = localStorage.getItem('currentTrip');
+            if (tripId) {
+                // Navigate to trip details page
+                window.location.href = `trip-details.html?id=${tripId}`;
+            } else {
+                alert('لم يتم العثور على معرف الرحلة');
+            }
+        }
+
+        // Participants management functions
+        function addParticipant() {
+            const participantsList = document.getElementById('participantsList');
+            const participantCount = participantsList.children.length;
+            
+            const participantDiv = document.createElement('div');
+            participantDiv.className = 'participant-input flex items-center gap-3';
+            participantDiv.innerHTML = `
+                <input type="text" name="participants[]" class="input-field flex-1" placeholder="اسم المشارك ${participantCount + 1}" />
+                <button type="button" onclick="removeParticipant(this)" class="text-red-500 hover:text-red-700 p-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+            `;
+            
+            participantsList.appendChild(participantDiv);
+            updateRemoveButtons();
+        }
+        
+        function removeParticipant(button) {
+            const participantDiv = button.closest('.participant-input');
+            participantDiv.remove();
+            updateRemoveButtons();
+            updateParticipantPlaceholders();
+        }
+        
+        function updateRemoveButtons() {
+            const participantInputs = document.querySelectorAll('.participant-input');
+            participantInputs.forEach((input, index) => {
+                const removeButton = input.querySelector('button');
+                if (participantInputs.length > 1) {
+                    removeButton.style.display = 'block';
+                } else {
+                    removeButton.style.display = 'none';
+                }
+            });
+        }
+        
+        function updateParticipantPlaceholders() {
+            const participantInputs = document.querySelectorAll('.participant-input input');
+            participantInputs.forEach((input, index) => {
+                input.placeholder = `اسم المشارك ${index + 1}`;
+            });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // Mobile menu functionality (same as other pages)
+        const mobileMenuBtn = document.querySelector('button[class*="md:hidden"]');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                alert('Mobile menu not implemented yet');
+            });
+        }
+
+        // Add smooth scrolling to form sections
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Add loading state to submit button
+        document.getElementById('createTripForm').addEventListener('submit', function() {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'جاري الإنشاء...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+        
+        // Function to save trip to user's trips list
+        function saveToUserTrips(trip) {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const userData = JSON.parse(currentUser);
+                const userTripsKey = `userTrips_${userData.username}`;
+                let userTrips = JSON.parse(localStorage.getItem(userTripsKey) || '[]');
+                
+                // Add trip to user's trips with additional metadata
+                const userTrip = {
+                    ...trip,
+                    isFavorite: false,
+                    lastViewed: new Date().toISOString(),
+                    viewCount: 0
+                };
+                
+                userTrips.push(userTrip);
+                localStorage.setItem(userTripsKey, JSON.stringify(userTrips));
+                
+                console.log('Trip saved to user trips:', userTrip);
+            }
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

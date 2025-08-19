@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripSplit - اختبار شامل للنظام</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/enhanced-ui.css">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="../css/tailwind.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: var(--font-arabic);
+        }
+        
+        .test-section {
+            background: var(--primary-white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--gradient-primary);
+            color: var(--primary-white);
+            border-radius: var(--radius-xl);
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-item {
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+        }
+        
+        .test-item:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .test-item.success {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .test-item.error {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .test-item.warning {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        
+        .test-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+        
+        .test-description {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .test-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .test-status.passed {
+            color: var(--success);
+        }
+        
+        .test-status.failed {
+            color: var(--error);
+        }
+        
+        .test-status.pending {
+            color: var(--warning);
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .test-results {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .test-log {
+            background: var(--gray-900);
+            color: var(--primary-white);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+        
+        .overall-progress {
+            background: var(--gray-200);
+            border-radius: var(--radius-lg);
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .overall-progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 1s ease;
+            border-radius: var(--radius-lg);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            background: var(--primary-white);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+        
+        .demo-section {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 1rem 0;
+            background: var(--gray-50);
+        }
+        
+        @media (max-width: 768px) {
+            .test-container {
+                padding: 1rem;
+            }
+            
+            .test-controls {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- Test Header -->
+        <div class="test-header animate-on-scroll">
+            <h1 class="header-arabic">اختبار شامل لنظام TripSplit</h1>
+            <p>اختبار جميع المكونات والوظائف للتأكد من عمل النظام بشكل صحيح</p>
+        </div>
+        
+        <!-- Progress Section -->
+        <div class="test-section progress-section animate-on-scroll">
+            <h2 class="test-title">تقدم الاختبار</h2>
+            <div class="overall-progress">
+                <div class="overall-progress-bar" id="overallProgress" style="width: 0%"></div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number text-success" id="passedCount">0</div>
+                    <div class="stat-label">اختبارات نجحت</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number text-error" id="failedCount">0</div>
+                    <div class="stat-label">اختبارات فشلت</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number text-warning" id="pendingCount">0</div>
+                    <div class="stat-label">اختبارات معلقة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number text-info" id="totalCount">0</div>
+                    <div class="stat-label">إجمالي الاختبارات</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Controls -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">أدوات التحكم</h2>
+            <div class="test-controls">
+                <button class="btn-primary-enhanced" onclick="runAllTests()">تشغيل جميع الاختبارات</button>
+                <button class="btn-outline-enhanced" onclick="runUITests()">اختبار واجهة المستخدم</button>
+                <button class="btn-outline-enhanced" onclick="runFunctionalTests()">اختبار الوظائف</button>
+                <button class="btn-outline-enhanced" onclick="runPerformanceTests()">اختبار الأداء</button>
+                <button class="btn-outline-enhanced" onclick="clearResults()">مسح النتائج</button>
+            </div>
+        </div>
+        
+        <!-- UI Component Tests -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">اختبار مكونات واجهة المستخدم</h2>
+            <div class="test-grid" id="uiTests">
+                <!-- UI tests will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Functional Tests -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">اختبار الوظائف الأساسية</h2>
+            <div class="test-grid" id="functionalTests">
+                <!-- Functional tests will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Performance Tests -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">اختبار الأداء</h2>
+            <div class="test-grid" id="performanceTests">
+                <!-- Performance tests will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Cultural Features Tests -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">اختبار المميزات الثقافية</h2>
+            <div class="test-grid" id="culturalTests">
+                <!-- Cultural tests will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Demo Section -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">عرض توضيحي للمكونات</h2>
+            
+            <!-- Buttons Demo -->
+            <div class="demo-section">
+                <h3>الأزرار المحسنة</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <button class="btn-primary-enhanced" data-loading>زر أساسي</button>
+                    <button class="btn-outline-enhanced">زر ثانوي</button>
+                    <button class="btn-gold">زر ذهبي</button>
+                </div>
+            </div>
+            
+            <!-- Form Demo -->
+            <div class="demo-section">
+                <h3>النماذج المحسنة</h3>
+                <div class="form-group-enhanced">
+                    <label class="form-label-enhanced required">الاسم</label>
+                    <input type="text" class="form-control-enhanced" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-group-enhanced">
+                    <label class="form-label-enhanced">البريد الإلكتروني</label>
+                    <input type="email" class="form-control-enhanced" placeholder="example@email.com">
+                </div>
+            </div>
+            
+            <!-- Progress Demo -->
+            <div class="demo-section">
+                <h3>شريط التقدم</h3>
+                <div class="progress-enhanced">
+                    <div class="progress-bar-enhanced" data-progress="75" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Alerts Demo -->
+            <div class="demo-section">
+                <h3>التنبيهات</h3>
+                <div class="alert-enhanced alert-success">
+                    <span class="alert-icon">✓</span>
+                    تم حفظ البيانات بنجاح
+                </div>
+                <div class="alert-enhanced alert-warning">
+                    <span class="alert-icon">⚠</span>
+                    يرجى مراجعة البيانات المدخلة
+                </div>
+                <div class="alert-enhanced alert-error">
+                    <span class="alert-icon">✕</span>
+                    حدث خطأ في النظام
+                </div>
+            </div>
+            
+            <!-- Badges Demo -->
+            <div class="demo-section">
+                <h3>الشارات</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <span class="badge-enhanced badge-success">مكتمل</span>
+                    <span class="badge-enhanced badge-warning">معلق</span>
+                    <span class="badge-enhanced badge-error">مرفوض</span>
+                    <span class="badge-enhanced badge-info">جديد</span>
+                    <span class="generosity-badge">كريم</span>
+                    <span class="family-role father">والد</span>
+                </div>
+            </div>
+            
+            <!-- Tooltips Demo -->
+            <div class="demo-section">
+                <h3>التلميحات</h3>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline-enhanced tooltip-enhanced" data-tooltip="هذا تلميح مفيد">مرر الماوس هنا</button>
+                    <span class="tooltip-enhanced" data-tooltip="معلومات إضافية">نص مع تلميح</span>
+                </div>
+            </div>
+            
+            <!-- Dropdown Demo -->
+            <div class="demo-section">
+                <h3>القوائم المنسدلة</h3>
+                <div class="dropdown-enhanced">
+                    <button class="btn-outline-enhanced dropdown-trigger">خيارات <i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-menu-enhanced">
+                        <a href="#" class="dropdown-item-enhanced">خيار 1</a>
+                        <a href="#" class="dropdown-item-enhanced">خيار 2</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item-enhanced">خيار 3</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Demo -->
+            <div class="demo-section">
+                <h3>النوافذ المنبثقة</h3>
+                <button class="btn-primary-enhanced" data-modal-target="demoModal">فتح نافذة منبثقة</button>
+            </div>
+            
+            <!-- Tabs Demo -->
+            <div class="demo-section">
+                <h3>التبويبات</h3>
+                <div class="tabs-enhanced">
+                    <ul class="tab-list-enhanced">
+                        <li class="tab-item-enhanced">
+                            <a href="#tab1" class="tab-link-enhanced active">التبويب الأول</a>
+                        </li>
+                        <li class="tab-item-enhanced">
+                            <a href="#tab2" class="tab-link-enhanced">التبويب الثاني</a>
+                        </li>
+                        <li class="tab-item-enhanced">
+                            <a href="#tab3" class="tab-link-enhanced">التبويب الثالث</a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="tab1" class="tab-content-enhanced active" style="display: block;">محتوى التبويب الأول</div>
+                <div id="tab2" class="tab-content-enhanced" style="display: none;">محتوى التبويب الثاني</div>
+                <div id="tab3" class="tab-content-enhanced" style="display: none;">محتوى التبويب الثالث</div>
+            </div>
+            
+            <!-- Accordion Demo -->
+            <div class="demo-section">
+                <h3>الأكورديون</h3>
+                <div class="accordion-enhanced">
+                    <div class="accordion-item-enhanced">
+                        <div class="accordion-header-enhanced">
+                            <span>السؤال الأول</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content-enhanced" style="display: none;">إجابة السؤال الأول هنا</div>
+                    </div>
+                    <div class="accordion-item-enhanced">
+                        <div class="accordion-header-enhanced">
+                            <span>السؤال الثاني</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content-enhanced" style="display: none;">إجابة السؤال الثاني هنا</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="test-section animate-on-scroll">
+            <h2 class="test-title">نتائج الاختبار</h2>
+            <div class="test-results">
+                <div class="test-log" id="testLog">انتظار بدء الاختبارات...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal-enhanced">
+        <div class="modal-content-enhanced">
+            <div class="modal-header-enhanced">
+                <h3 class="modal-title-enhanced">نافذة منبثقة تجريبية</h3>
+                <button class="modal-close-enhanced" data-modal-close>&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>هذه نافذة منبثقة تجريبية لاختبار الوظائف.</p>
+                <div class="form-group-enhanced">
+                    <label class="form-label-enhanced">مثال على حقل إدخال</label>
+                    <input type="text" class="form-control-enhanced" placeholder="أدخل نصاً هنا">
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                <button class="btn-outline-enhanced" data-modal-close>إلغاء</button>
+                <button class="btn-primary-enhanced">حفظ</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript Files -->
+    <script src="../js/ui-enhancements.js"></script>
+    <script src="../js/comprehensive-test.js"></script>
+    <script src="../js/performance-security.js"></script>
+</body>
+</html>

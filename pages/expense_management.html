@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المصاريف - TripSplit</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        .recording {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .voice-wave {
+            animation: wave 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes wave {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(1.5); }
+        }
+        
+        .receipt-preview {
+            max-height: 300px;
+            object-fit: contain;
+        }
+        
+        .ocr-highlight {
+            background: rgba(147, 51, 234, 0.2);
+            border: 2px solid #9333ea;
+            border-radius: 4px;
+        }
+        
+        .expense-card {
+            transition: all 0.3s ease;
+        }
+        
+        .expense-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .voice-input-modal {
+            backdrop-filter: blur(10px);
+        }
+        
+        .receipt-scanner {
+            border: 2px dashed #9333ea;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .receipt-scanner.dragover {
+            border-color: #7c3aed;
+            background-color: rgba(147, 51, 234, 0.05);
+        }
+        
+        .processing-overlay {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="flex items-center">
+                        <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center ml-3">
+                            <i class="fas fa-calculator text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">TripSplit</span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="backToTrip" class="text-gray-600 hover:text-purple-600 transition-colors">
+                        <i class="fas fa-arrow-right ml-2"></i>
+                        العودة للرحلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Trip Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 id="tripName" class="text-2xl font-bold text-gray-900 mb-2">رحلة العمرة المباركة</h1>
+                    <p id="tripDates" class="text-gray-600">15 مارس 2024 - 25 مارس 2024</p>
+                </div>
+                <div class="text-left">
+                    <div class="text-3xl font-bold text-purple-600" id="totalExpenses">0 ريال</div>
+                    <div class="text-sm text-gray-500">إجمالي المصاريف</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Add Expense Section -->
+            <div class="lg:col-span-2">
+                <!-- Quick Add Buttons -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">إضافة مصروف جديد</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <button class="quick-add-btn p-3 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors" data-category="transport">
+                            <div class="category-icon bg-blue-100 text-blue-600 mx-auto mb-2">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="text-sm font-medium">مواصلات</div>
+                        </button>
+                        <button class="quick-add-btn p-3 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors" data-category="food">
+                            <div class="category-icon bg-green-100 text-green-600 mx-auto mb-2">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="text-sm font-medium">طعام</div>
+                        </button>
+                        <button class="quick-add-btn p-3 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors" data-category="accommodation">
+                            <div class="category-icon bg-yellow-100 text-yellow-600 mx-auto mb-2">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="text-sm font-medium">إقامة</div>
+                        </button>
+                        <button class="quick-add-btn p-3 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors" data-category="shopping">
+                            <div class="category-icon bg-pink-100 text-pink-600 mx-auto mb-2">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="text-sm font-medium">تسوق</div>
+                        </button>
+                    </div>
+                    
+                    <!-- Voice Input Button -->
+                    <div class="flex gap-3">
+                        <button id="voiceInputBtn" class="flex-1 bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-microphone ml-2"></i>
+                            إضافة بالصوت
+                        </button>
+                        <button id="receiptScanBtn" class="flex-1 bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-camera ml-2"></i>
+                            مسح الإيصال
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual Expense Form -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إضافة مصروف يدوياً</h3>
+                    <form id="expenseForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">وصف المصروف</label>
+                                <input type="text" id="expenseDescription" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="مثال: وجبة غداء في المطعم">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">المبلغ</label>
+                                <div class="relative">
+                                    <input type="number" id="expenseAmount" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent pl-12" placeholder="0.00" step="0.01">
+                                    <div class="absolute left-3 top-2 text-gray-500">ريال</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">الفئة</label>
+                                <select id="expenseCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">اختر الفئة</option>
+                                    <option value="transport">مواصلات</option>
+                                    <option value="food">طعام وشراب</option>
+                                    <option value="accommodation">إقامة</option>
+                                    <option value="shopping">تسوق</option>
+                                    <option value="entertainment">ترفيه</option>
+                                    <option value="religious">أنشطة دينية</option>
+                                    <option value="medical">طبي</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">التاريخ</label>
+                                <input type="date" id="expenseDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">المشاركون</label>
+                            <div id="participantsList" class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                <!-- Participants will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">ملاحظات (اختياري)</label>
+                            <textarea id="expenseNotes" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" rows="3" placeholder="أي ملاحظات إضافية..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-plus ml-2"></i>
+                            إضافة المصروف
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Expenses -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">المصاريف الأخيرة</h3>
+                        <div class="flex items-center space-x-2 space-x-reverse">
+                            <select id="filterCategory" class="px-3 py-1 border border-gray-300 rounded-lg text-sm">
+                                <option value="">جميع الفئات</option>
+                                <option value="transport">مواصلات</option>
+                                <option value="food">طعام</option>
+                                <option value="accommodation">إقامة</option>
+                                <option value="shopping">تسوق</option>
+                            </select>
+                            <button id="exportExpenses" class="text-purple-600 hover:text-purple-700 text-sm">
+                                <i class="fas fa-download ml-1"></i>
+                                تصدير
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="expensesList" class="space-y-3">
+                        <!-- Expenses will be loaded here -->
+                    </div>
+                    
+                    <div id="emptyExpenses" class="text-center py-8 hidden">
+                        <i class="fas fa-receipt text-gray-300 text-4xl mb-4"></i>
+                        <p class="text-gray-500">لا توجد مصاريف بعد</p>
+                        <p class="text-sm text-gray-400">ابدأ بإضافة أول مصروف لرحلتك</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Sidebar -->
+            <div class="space-y-6">
+                <!-- Expense Summary -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">ملخص المصاريف</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">إجمالي المصاريف</span>
+                            <span id="summaryTotal" class="font-semibold text-gray-900">0 ريال</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">عدد المشاركين</span>
+                            <span id="summaryParticipants" class="font-semibold text-gray-900">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">نصيب الفرد</span>
+                            <span id="summaryPerPerson" class="font-semibold text-purple-600">0 ريال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">تفصيل الفئات</h3>
+                    <div id="categoryBreakdown" class="space-y-3">
+                        <!-- Category breakdown will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إجراءات سريعة</h3>
+                    <div class="space-y-3">
+                        <button id="viewSettlement" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors text-sm">
+                            <i class="fas fa-calculator ml-2"></i>
+                            عرض التسوية
+                        </button>
+                        <button id="sendSummary" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                            <i class="fas fa-share ml-2"></i>
+                            إرسال الملخص
+                        </button>
+                        <button id="backupData" class="w-full bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                            <i class="fas fa-cloud-upload-alt ml-2"></i>
+                            نسخ احتياطي
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Input Modal -->
+    <div id="voiceInputModal" class="fixed inset-0 bg-black bg-opacity-50 voice-input-modal hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div id="voiceStatus" class="mb-6">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i id="voiceIcon" class="fas fa-microphone text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">اضغط للتحدث</h3>
+                    <p class="text-gray-600 text-sm">قل شيئاً مثل: "دفعت 50 ريال للغداء في مطعم البيك"</p>
+                </div>
+                
+                <div id="voiceWaves" class="hidden mb-6">
+                    <div class="flex justify-center space-x-1 space-x-reverse">
+                        <div class="w-1 h-8 bg-purple-600 voice-wave"></div>
+                        <div class="w-1 h-6 bg-purple-600 voice-wave" style="animation-delay: 0.1s"></div>
+                        <div class="w-1 h-10 bg-purple-600 voice-wave" style="animation-delay: 0.2s"></div>
+                        <div class="w-1 h-4 bg-purple-600 voice-wave" style="animation-delay: 0.3s"></div>
+                        <div class="w-1 h-7 bg-purple-600 voice-wave" style="animation-delay: 0.4s"></div>
+                    </div>
+                    <p class="text-purple-600 font-medium mt-4">جاري الاستماع...</p>
+                </div>
+                
+                <div id="voiceResult" class="hidden mb-6">
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <p id="voiceText" class="text-gray-900"></p>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        <p>تم التعرف على:</p>
+                        <div id="voiceParsedData" class="mt-2 space-y-1">
+                            <!-- Parsed data will appear here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 space-x-reverse">
+                    <button id="startVoiceInput" class="flex-1 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-microphone ml-2"></i>
+                        ابدأ التسجيل
+                    </button>
+                    <button id="cancelVoiceInput" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+                
+                <div id="voiceActions" class="hidden mt-4 flex space-x-3 space-x-reverse">
+                    <button id="confirmVoiceExpense" class="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        تأكيد
+                    </button>
+                    <button id="retryVoiceInput" class="flex-1 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition-colors">
+                        إعادة المحاولة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Scanner Modal -->
+    <div id="receiptScanModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">مسح الإيصال</h3>
+                <button id="closeReceiptModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="receiptUploadArea" class="receipt-scanner p-8 text-center mb-6">
+                <i class="fas fa-camera text-purple-600 text-4xl mb-4"></i>
+                <h4 class="text-lg font-medium text-gray-900 mb-2">ارفع صورة الإيصال</h4>
+                <p class="text-gray-600 mb-4">اسحب الصورة هنا أو اضغط لاختيار ملف</p>
+                <input type="file" id="receiptFileInput" accept="image/*" class="hidden">
+                <button id="selectReceiptFile" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                    اختيار صورة
+                </button>
+            </div>
+            
+            <div id="receiptPreview" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">صورة الإيصال</h4>
+                        <div class="relative">
+                            <img id="receiptImage" class="receipt-preview w-full border border-gray-200 rounded-lg">
+                            <div id="ocrProcessing" class="absolute inset-0 processing-overlay hidden flex items-center justify-center rounded-lg">
+                                <div class="text-center">
+                                    <i class="fas fa-spinner fa-spin text-purple-600 text-2xl mb-2"></i>
+                                    <p class="text-gray-700 font-medium">جاري تحليل الإيصال...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">البيانات المستخرجة</h4>
+                        <div id="ocrResults" class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">اسم المتجر</label>
+                                <input type="text" id="ocrStoreName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">المبلغ الإجمالي</label>
+                                <input type="number" id="ocrTotalAmount" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" step="0.01">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">التاريخ</label>
+                                <input type="date" id="ocrDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">الفئة المقترحة</label>
+                                <select id="ocrCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">اختر الفئة</option>
+                                    <option value="transport">مواصلات</option>
+                                    <option value="food">طعام وشراب</option>
+                                    <option value="accommodation">إقامة</option>
+                                    <option value="shopping">تسوق</option>
+                                    <option value="entertainment">ترفيه</option>
+                                    <option value="religious">أنشطة دينية</option>
+                                    <option value="medical">طبي</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="ocrItemsList" class="mt-4 hidden">
+                            <h5 class="font-medium text-gray-900 mb-2">تفاصيل الأصناف</h5>
+                            <div class="max-h-40 overflow-y-auto border border-gray-200 rounded-lg p-3">
+                                <div id="ocrItems" class="space-y-2">
+                                    <!-- OCR items will be listed here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex space-x-3 space-x-reverse">
+                            <button id="confirmReceiptExpense" class="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-check ml-2"></i>
+                                تأكيد وإضافة
+                            </button>
+                            <button id="editReceiptData" class="flex-1 bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition-colors">
+                                <i class="fas fa-edit ml-2"></i>
+                                تعديل البيانات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">تم بنجاح!</h3>
+                <p id="successMessage" class="text-gray-600 mb-6">تم إضافة المصروف بنجاح</p>
+                <button id="closeSuccessModal" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                    حسناً
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/expense-management.js"></script>
+</body>
+</html>

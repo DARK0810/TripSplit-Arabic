@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مميزات TripSplit - إدارة مصاريف السفر الجماعي</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="../js/user-manager.js"></script>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftripsplit7589back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background font-noto text-text-primary">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <nav class="px-4 sm:px-6 lg:px-8">
+            <div class="header-centered h-16">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="homepage.html" class="logo-link">
+                        <svg class="h-8 w-8 text-primary ml-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20 10H28L22 16L24 24L16 20L8 24L10 16L4 10H12L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-cairo font-bold text-gradient-primary">TripSplit</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="nav-links hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">الرئيسية</a>
+                    <a href="product_features.html" class="text-primary font-medium hover:text-primary-700 transition-colors">المميزات</a>
+                    <a href="how_it_works.html" class="text-text-secondary hover:text-primary transition-colors">كيف يعمل</a>
+                    <a href="trip-calculator.html" class="text-text-secondary hover:text-primary transition-colors">الحاسبة</a>
+                    <a href="my-trips.html" class="text-text-secondary hover:text-primary transition-colors">رحلاتي</a>
+                </div>
+                
+                <!-- User Profile Section will be inserted here by user-manager.js -->
+                <div class="user-section">
+                    <!-- Mobile Menu Button -->
+                    <div class="flex items-center space-x-reverse space-x-4">
+                        <button class="md:hidden p-2">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-bl from-primary-50 to-white overflow-hidden py-16 lg:py-24">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-5xl font-amiri font-bold text-primary mb-6 leading-tight">
+                    مميزات متقدمة لإدارة<br />
+                    <span class="text-gradient-accent">مصاريف السفر الجماعي</span>
+                </h1>
+                <p class="text-lg text-text-secondary mb-8 max-w-3xl mx-auto">
+                    اكتشف كيف يحول TripSplit التعقيدات المالية للسفر الجماعي إلى تسويات شفافة وعادلة مع مراعاة الثقافة العربية
+                </p>
+                
+                <!-- Feature Categories Navigation -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="bg-primary text-white px-6 py-3 rounded-button font-cairo font-semibold" data-category="splitting">
+                        خوارزمية التقسيم المتقدمة
+                    </button>
+                    <button class="bg-white text-primary border-2 border-primary px-6 py-3 rounded-button font-cairo font-semibold hover:bg-primary hover:text-white transition-all" data-category="receipts">
+                        إدارة الإيصالات
+                    </button>
+                    <button class="bg-white text-primary border-2 border-primary px-6 py-3 rounded-button font-cairo font-semibold hover:bg-primary hover:text-white transition-all" data-category="payments">
+                        طرق الدفع المحلية
+                    </button>
+                    <button class="bg-white text-primary border-2 border-primary px-6 py-3 rounded-button font-cairo font-semibold hover:bg-primary hover:text-white transition-all" data-category="communication">
+                        التواصل الجماعي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Splitting Algorithm Section -->
+    <section id="splitting-section" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-amiri font-bold text-primary mb-6">خوارزمية التقسيم المتقدمة</h2>
+                    <p class="text-lg text-text-secondary mb-8">
+                        تعامل مع السيناريوهات المعقدة للسفر الجماعي في المنطقة العربية بذكاء وعدالة
+                    </p>
+                    
+                    <!-- Feature List -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-3 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-1">المشاركة الجزئية في الأنشطة</h4>
+                                <p class="text-text-secondary">تقسيم عادل عندما لا يشارك الجميع في نشاط معين</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-3 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-1">مستويات مساهمة مختلفة</h4>
+                                <p class="text-text-secondary">تقسيم متدرج للوجبات والأنشطة حسب الاستهلاك</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-3 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-1">استثناء المصاريف الشخصية</h4>
+                                <p class="text-text-secondary">إزالة تلقائية للمصاريف الفردية مثل التسوق والسبا</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Demo -->
+                <div class="relative">
+                    <div class="card-elevated p-6 bg-white">
+                        <h3 class="font-cairo font-semibold text-lg mb-4">مثال تفاعلي: وجبة عشاء جماعية</h3>
+                        
+                        <!-- Participants -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-primary mb-3">المشاركون (٦ أشخاص)</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center p-2 bg-primary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">أ</span>
+                                    </div>
+                                    <span class="text-sm">أحمد</span>
+                                </div>
+                                <div class="flex items-center p-2 bg-primary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">س</span>
+                                    </div>
+                                    <span class="text-sm">سارة</span>
+                                </div>
+                                <div class="flex items-center p-2 bg-primary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">م</span>
+                                    </div>
+                                    <span class="text-sm">محمد</span>
+                                </div>
+                                <div class="flex items-center p-2 bg-primary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">ف</span>
+                                    </div>
+                                    <span class="text-sm">فاطمة</span>
+                                </div>
+                                <div class="flex items-center p-2 bg-gray-100 rounded-lg opacity-60">
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">ع</span>
+                                    </div>
+                                    <span class="text-sm">علي (غير مشارك)</span>
+                                </div>
+                                <div class="flex items-center p-2 bg-gray-100 rounded-lg opacity-60">
+                                    <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center ml-2">
+                                        <span class="text-white text-sm font-bold">ن</span>
+                                    </div>
+                                    <span class="text-sm">نورا (غير مشاركة)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Expense Breakdown -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-primary mb-3">تفاصيل المصروف</h4>
+                            <div class="bg-accent-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-medium">إجمالي الفاتورة:</span>
+                                    <span class="font-bold text-lg">٤٨٠ ر.س</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-text-secondary">المشاركون الفعليون:</span>
+                                    <span class="font-medium">٤ أشخاص</span>
+                                </div>
+                                <div class="border-t pt-2 mt-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-medium text-primary">نصيب كل شخص:</span>
+                                        <span class="font-bold text-xl text-accent">١٢٠ ر.س</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Visual Split -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-primary-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-primary rounded-full ml-2"></div>
+                                    <span class="font-medium">أحمد</span>
+                                </div>
+                                <span class="font-bold text-primary">١٢٠ ر.س</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-accent-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-accent rounded-full ml-2"></div>
+                                    <span class="font-medium">سارة</span>
+                                </div>
+                                <span class="font-bold text-accent">١٢٠ ر.س</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-success-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-success rounded-full ml-2"></div>
+                                    <span class="font-medium">محمد</span>
+                                </div>
+                                <span class="font-bold text-success">١٢٠ ر.س</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-secondary-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-secondary rounded-full ml-2"></div>
+                                    <span class="font-medium">فاطمة</span>
+                                </div>
+                                <span class="font-bold text-secondary">١٢٠ ر.س</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Receipt Management Section -->
+    <section id="receipts-section" class="py-16 bg-gradient-to-bl from-primary-50 to-accent-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-amiri font-bold text-primary mb-4">إدارة الإيصالات بالذكاء الاصطناعي</h2>
+                <p class="text-lg text-text-secondary">تقنية OCR متقدمة لقراءة الإيصالات العربية وتصنيفها تلقائياً</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- OCR Recognition -->
+                <div class="card-elevated p-6 bg-white">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3 text-center">قراءة الإيصالات العربية</h3>
+                    <p class="text-text-secondary text-center mb-4">تقنية متطورة لقراءة النصوص العربية من الإيصالات والفواتير</p>
+                    
+                    <!-- Sample Receipt -->
+                    <div class="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300">
+                        <div class="text-center text-sm text-text-secondary mb-2">مثال: إيصال مطعم</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-xs">
+                            <div class="text-center font-bold mb-2">مطعم الأصالة</div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span>كبسة لحم × ٢</span>
+                                    <span>١٢٠ ر.س</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>مشروبات × ٤</span>
+                                    <span>٤٠ ر.س</span>
+                                </div>
+                                <div class="border-t pt-1 mt-2">
+                                    <div class="flex justify-between font-bold">
+                                        <span>المجموع</span>
+                                        <span>١٦٠ ر.س</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-success-100 text-success-600">
+                            <svg class="w-3 h-3 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            تم التعرف تلقائياً
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Smart Categorization -->
+                <div class="card-elevated p-6 bg-white">
+                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3 text-center">التصنيف الذكي</h3>
+                    <p class="text-text-secondary text-center mb-4">تصنيف تلقائي للمصاريف حسب فئات السفر الشائعة</p>
+                    
+                    <!-- Categories -->
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-primary-50 rounded-lg">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4z"/>
+                                    <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-primary">وجبات</div>
+                                <div class="text-sm text-text-secondary">مطاعم ومقاهي</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-success-50 rounded-lg">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                                    <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-success">مواصلات</div>
+                                <div class="text-sm text-text-secondary">تاكسي وأوبر</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-accent-50 rounded-lg">
+                            <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-3">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-accent-700">إقامة</div>
+                                <div class="text-sm text-text-secondary">فنادق ومنتجعات</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Receipt Storage -->
+                <div class="card-elevated p-6 bg-white">
+                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+                            <path d="M9 8a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3 text-center">تخزين آمن ومنظم</h3>
+                    <p class="text-text-secondary text-center mb-4">حفظ جميع الإيصالات مع إمكانية البحث والتصفية</p>
+                    
+                    <!-- Storage Features -->
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span class="text-sm">تخزين سحابي آمن</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span class="text-sm">بحث بالنص العربي</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span class="text-sm">تصدير PDF للتقارير</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span class="text-sm">نسخ احتياطية تلقائية</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary w-full mt-6">
+                        <svg class="w-4 h-4 ml-2 inline-block" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                        </svg>
+                        تجربة رفع الإيصالات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Payment Integration -->
+    <section id="payments-section" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-amiri font-bold text-primary mb-4">طرق الدفع المحلية المتكاملة</h2>
+                <p class="text-lg text-text-secondary">دعم شامل لجميع وسائل الدفع الشائعة في المنطقة العربية</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Digital Wallets -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/>
+                            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cairo font-semibold text-primary mb-2">المحافظ الرقمية</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-success-50 px-3 py-1 rounded-full">STC Pay</div>
+                        <div class="bg-success-50 px-3 py-1 rounded-full">Careem Pay</div>
+                        <div class="bg-success-50 px-3 py-1 rounded-full">Apple Pay</div>
+                    </div>
+                </div>
+                
+                <!-- Bank Transfers -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+                            <path d="M9 8a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cairo font-semibold text-primary mb-2">التحويلات البنكية</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-primary-50 px-3 py-1 rounded-full">SADAD</div>
+                        <div class="bg-primary-50 px-3 py-1 rounded-full">SAMA Instant</div>
+                        <div class="bg-primary-50 px-3 py-1 rounded-full">UAE AECB</div>
+                    </div>
+                </div>
+                
+                <!-- Credit Cards -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+                            <path d="M9 8a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cairo font-semibold text-primary mb-2">البطاقات الائتمانية</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-accent-50 px-3 py-1 rounded-full">mada</div>
+                        <div class="bg-accent-50 px-3 py-1 rounded-full">Visa</div>
+                        <div class="bg-accent-50 px-3 py-1 rounded-full">Mastercard</div>
+                    </div>
+                </div>
+                
+                <!-- Cash Settlement -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4z"/>
+                            <path d="M6 6a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V6zM8 8a1 1 0 012 0v2H8V8zm2 2a1 1 0 001 1h2a1 1 0 100-2h-2a1 1 0 00-1 1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cairo font-semibold text-primary mb-2">التسوية النقدية</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="bg-secondary-50 px-3 py-1 rounded-full">تسجيل يدوي</div>
+                        <div class="bg-secondary-50 px-3 py-1 rounded-full">تأكيد الاستلام</div>
+                        <div class="bg-secondary-50 px-3 py-1 rounded-full">إيصال رقمي</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Flow Demo -->
+            <div class="card-elevated p-8 bg-white max-w-4xl mx-auto">
+                <h3 class="text-2xl font-cairo font-semibold text-primary mb-6 text-center">تدفق الدفع المبسط</h3>
+                
+                <div class="grid md:grid-cols-4 gap-4">
+                    <!-- Step 1 -->
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">١</span>
+                        </div>
+                        <h4 class="font-cairo font-semibold text-primary mb-2">اختيار طريقة الدفع</h4>
+                        <p class="text-sm text-text-secondary">اختر الطريقة المناسبة من القائمة</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">٢</span>
+                        </div>
+                        <h4 class="font-cairo font-semibold text-primary mb-2">إدخال التفاصيل</h4>
+                        <p class="text-sm text-text-secondary">أدخل معلومات الدفع المطلوبة</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-success rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">٣</span>
+                        </div>
+                        <h4 class="font-cairo font-semibold text-primary mb-2">تأكيد الدفع</h4>
+                        <p class="text-sm text-text-secondary">مراجعة وتأكيد المبلغ والمستلم</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">٤</span>
+                        </div>
+                        <h4 class="font-cairo font-semibold text-primary mb-2">إشعار التسوية</h4>
+                        <p class="text-sm text-text-secondary">إشعار تلقائي لجميع المشاركين</p>
+                    </div>
+                </div>
+                
+                <!-- Connecting Lines -->
+                <div class="hidden md:block relative -mt-8 mb-8">
+                    <div class="absolute top-6 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-primary via-accent via-success to-secondary"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Group Communication Features -->
+    <section id="communication-section" class="py-16 bg-gradient-to-bl from-success-50 to-primary-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-amiri font-bold text-primary mb-6">التواصل الجماعي المتكامل</h2>
+                    <p class="text-lg text-text-secondary mb-8">
+                        نظام مراسلة مدمج مع قوالب مهذبة ثقافياً لمناقشة المصاريف وطلبات الدفع
+                    </p>
+                    
+                    <!-- Communication Features -->
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-success-100 rounded-full flex items-center justify-center ml-4">
+                                <svg class="w-6 h-6 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-2">قوالب مراسلة مهذبة</h4>
+                                <p class="text-text-secondary">رسائل جاهزة تراعي الأدب العربي في طلب المدفوعات</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center ml-4">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-2">تذكيرات ذكية</h4>
+                                <p class="text-text-secondary">إشعارات مجدولة تتجنب أوقات الصلاة والراحة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center ml-4">
+                                <svg class="w-6 h-6 text-accent-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                    <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2.5 3a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45 4a2.5 2.5 0 10-4.9 0h4.9zM12 9a1 1 0 100-2 1 1 0 000 2zm-1 4h2a1 1 0 110 2h-2a1 1 0 110-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold text-primary mb-2">مناقشة المصاريف</h4>
+                                <p class="text-text-secondary">منصة آمنة لمناقشة تفاصيل المصاريف والاستفسارات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Interface Demo -->
+                <div class="relative">
+                    <div class="card-elevated p-6 bg-white max-w-sm mx-auto">
+                        <!-- Chat Header -->
+                        <div class="bg-primary text-white p-4 rounded-t-lg flex items-center">
+                            <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center ml-3">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-cairo font-semibold">رحلة العائلة إلى دبي</h4>
+                                <p class="text-sm text-primary-200">٦ مشاركين</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Messages -->
+                        <div class="p-4 space-y-4 bg-gray-50 min-h-80">
+                            <!-- System Message -->
+                            <div class="text-center">
+                                <div class="bg-primary-100 text-primary px-4 py-2 rounded-full text-sm inline-block">
+                                    تم إضافة مصروف جديد: وجبة عشاء - ٤٨٠ ر.س
+                                </div>
+                            </div>
+                            
+                            <!-- User Message -->
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center ml-2">
+                                    <span class="text-white text-xs font-bold">أ</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-sm max-w-xs">
+                                    <p class="text-sm">السلام عليكم، تم تقسيم فاتورة العشاء على ٤ أشخاص فقط لأن علي ونورا لم يشاركا</p>
+                                    <p class="text-xs text-text-secondary mt-1">أحمد • الآن</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Template Message -->
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-2">
+                                    <span class="text-white text-xs font-bold">س</span>
+                                </div>
+                                <div class="bg-accent-50 p-3 rounded-lg shadow-sm max-w-xs">
+                                    <p class="text-sm">شكراً لك أحمد على التوضيح. المبلغ عادل جداً 👍</p>
+                                    <p class="text-xs text-text-secondary mt-1">سارة • منذ دقيقتين</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Confirmation -->
+                            <div class="text-center">
+                                <div class="bg-success-100 text-success-600 px-4 py-2 rounded-full text-sm inline-block">
+                                    ✅ تم تأكيد دفع سارة - ١٢٠ ر.س
+                                </div>
+                            </div>
+                            
+                            <!-- Reminder Template -->
+                            <div class="bg-warning-50 p-3 rounded-lg border border-warning-200">
+                                <div class="flex items-center mb-2">
+                                    <svg class="w-4 h-4 text-warning-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+                                    </svg>
+                                    <span class="text-sm font-medium text-warning-700">تذكير مهذب</span>
+                                </div>
+                                <p class="text-sm text-warning-700">
+                                    "نرجو منكم بكل احترام تسوية المبالغ المستحقة عليكم في أقرب وقت ممكن. شكراً لتفهمكم 🙏"
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Message Input -->
+                        <div class="bg-gray-100 p-3 rounded-b-lg">
+                            <div class="flex items-center">
+                                <button class="bg-primary text-white rounded-full p-2 ml-2">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                </button>
+                                <input type="text" placeholder="اكتب رسالة..." class="flex-1 bg-white rounded-full px-4 py-2 text-sm" />
+                                <button class="bg-success text-white rounded-full p-2 mr-2">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Settlement Dashboard Visualization -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-amiri font-bold text-primary mb-4">لوحة التسوية المرئية</h2>
+                <p class="text-lg text-text-secondary">عرض واضح وملون لعلاقات الديون بدون إحراج أو وصمة</p>
+            </div>
+            
+            <div class="card-elevated p-8 bg-white max-w-5xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Settlement Summary -->
+                    <div>
+                        <h3 class="text-xl font-cairo font-semibold text-primary mb-6">ملخص التسوية</h3>
+                        
+                        <!-- Who Owes Whom -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-success-50 rounded-lg border border-success-200">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-success rounded-full flex items-center justify-center ml-3">
+                                        <span class="text-white font-bold">م</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-success-700">محمد يدفع لأحمد</div>
+                                        <div class="text-sm text-success-600">تسوية مصاريف الفندق</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-lg text-success-700">٢٥٠ ر.س</div>
+                                    <button class="text-xs bg-success text-white px-3 py-1 rounded-full mt-1">
+                                        تأكيد الدفع
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-accent-50 rounded-lg border border-accent-200">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center ml-3">
+                                        <span class="text-white font-bold">ف</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-accent-700">فاطمة تدفع لسارة</div>
+                                        <div class="text-sm text-accent-600">مصاريف المواصلات</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-lg text-accent-700">٨٥ ر.س</div>
+                                    <button class="text-xs bg-accent text-white px-3 py-1 rounded-full mt-1">
+                                        إرسال تذكير
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-primary-50 rounded-lg border border-primary-200">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center ml-3">
+                                        <span class="text-white font-bold">ع</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-primary-700">علي يدفع لمحمد</div>
+                                        <div class="text-sm text-primary-600">حصة من الوجبات</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-lg text-primary-700">١٤٠ ر.س</div>
+                                    <span class="text-xs bg-warning text-white px-3 py-1 rounded-full mt-1">
+                                        معلق
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Settlement Status -->
+                        <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-medium text-text-primary">حالة التسوية:</span>
+                                <span class="font-bold text-warning-600">٦٠% مكتملة</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-success to-accent h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                            <div class="flex justify-between text-sm text-text-secondary mt-2">
+                                <span>٤٧٥ ر.س متبقية</span>
+                                <span>٧١٢ ر.س تم تسويتها</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Network -->
+                    <div>
+                        <h3 class="text-xl font-cairo font-semibold text-primary mb-6">الشبكة المرئية</h3>
+                        
+                        <!-- Network Diagram -->
+                        <div class="relative bg-gradient-to-br from-primary-50 to-accent-50 rounded-lg p-6 h-80">
+                            <!-- Central Node -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-elevated">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4z"/>
+                                        <path d="M6 6a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V6z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <div class="text-sm font-medium text-primary">المجموع</div>
+                                    <div class="text-xs text-text-secondary">١,١٨٧ ر.س</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Participant Nodes -->
+                            <!-- Ahmed -->
+                            <div class="absolute top-4 left-4">
+                                <div class="w-12 h-12 bg-success rounded-full flex items-center justify-center shadow-soft">
+                                    <span class="text-white font-bold">أ</span>
+                                </div>
+                                <div class="text-center mt-1">
+                                    <div class="text-xs font-medium">أحمد</div>
+                                    <div class="text-xs text-success-600">+٢٥٠</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Sara -->
+                            <div class="absolute top-4 right-4">
+                                <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-soft">
+                                    <span class="text-white font-bold">س</span>
+                                </div>
+                                <div class="text-center mt-1">
+                                    <div class="text-xs font-medium">سارة</div>
+                                    <div class="text-xs text-accent-600">+٨٥</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Mohamed -->
+                            <div class="absolute bottom-4 left-4">
+                                <div class="w-12 h-12 bg-warning rounded-full flex items-center justify-center shadow-soft">
+                                    <span class="text-white font-bold">م</span>
+                                </div>
+                                <div class="text-center mt-1">
+                                    <div class="text-xs font-medium">محمد</div>
+                                    <div class="text-xs text-warning-600">-١١٠</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Fatima -->
+                            <div class="absolute bottom-4 right-4">
+                                <div class="w-12 h-12 bg-error rounded-full flex items-center justify-center shadow-soft">
+                                    <span class="text-white font-bold">ف</span>
+                                </div>
+                                <div class="text-center mt-1">
+                                    <div class="text-xs font-medium">فاطمة</div>
+                                    <div class="text-xs text-error-600">-٨٥</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Connection Lines -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                                <!-- Ahmed to Mohamed -->
+                                <line x1="60" y1="40" x2="140" y2="120" stroke="#38A169" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"/>
+                                <!-- Sara to Fatima -->
+                                <line x1="240" y1="40" x2="240" y2="280" stroke="#DAA520" stroke-width="2" stroke-dasharray="5,5" opacity="0.7"/>
+                            </svg>
+                        </div>
+                        
+                        <!-- Legend -->
+                        <div class="mt-4 flex justify-center space-x-reverse space-x-6 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-success rounded-full ml-2"></div>
+                                <span class="text-text-secondary">يستحق</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-error rounded-full ml-2"></div>
+                                <span class="text-text-secondary">مدين</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-gray-400 rounded-full ml-2"></div>
+                                <span class="text-text-secondary">متوازن</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progressive Web App Features -->
+    <section class="py-16 bg-gradient-to-bl from-secondary-50 to-primary-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-amiri font-bold text-primary mb-4">تطبيق ويب متقدم</h2>
+                <p class="text-lg text-text-secondary">إمكانيات متطورة للعمل بدون إنترنت وإشعارات ذكية</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Offline Capability -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3">العمل بدون إنترنت</h3>
+                    <p class="text-text-secondary mb-4">سجل المصاريف أثناء السفر حتى بدون اتصال بالإنترنت</p>
+                    
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center justify-center">
+                            <svg class="w-4 h-4 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span>تسجيل المصاريف محلياً</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <svg class="w-4 h-4 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span>مزامنة تلقائية عند الاتصال</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <svg class="w-4 h-4 text-success ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span>حفظ الإيصالات محلياً</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smart Notifications -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3">إشعارات ذكية</h3>
+                    <p class="text-text-secondary mb-4">تذكيرات مجدولة تحترم أوقات الصلاة والثقافة المحلية</p>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-success-50 p-3 rounded-lg">
+                            <div class="flex items-center justify-center mb-1">
+                                <svg class="w-4 h-4 text-success-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-success-700">تجنب أوقات الصلاة</span>
+                            </div>
+                            <p class="text-xs text-success-600">إشعارات مهذبة في الأوقات المناسبة</p>
+                        </div>
+                        
+                        <div class="bg-primary-50 p-3 rounded-lg">
+                            <div class="flex items-center justify-center mb-1">
+                                <svg class="w-4 h-4 text-primary ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-primary">تذكيرات مخصصة</span>
+                            </div>
+                            <p class="text-xs text-primary-600">رسائل مهذبة ومناسبة ثقافياً</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Home Screen Installation -->
+                <div class="card-elevated p-6 bg-white text-center">
+                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-cairo font-semibold text-primary mb-3">تثبيت على الشاشة الرئيسية</h3>
+                    <p class="text-text-secondary mb-4">وصول سريع مثل التطبيقات العادية بدون متجر التطبيقات</p>
+                    
+                    <!-- Installation Steps -->
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center ml-2">
+                                <span class="text-white text-xs font-bold">١</span>
+                            </div>
+                            <span class="text-text-secondary">اضغط على "إضافة للشاشة الرئيسية"</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center ml-2">
+                                <span class="text-white text-xs font-bold">٢</span>
+                            </div>
+                            <span class="text-text-secondary">استخدم التطبيق مثل أي تطبيق آخر</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center ml-2">
+                                <span class="text-white text-xs font-bold">٣</span>
+                            </div>
+                            <span class="text-text-secondary">تحديثات تلقائية بدون تدخل</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-bl from-primary to-secondary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-amiri font-bold text-white mb-6">جرب جميع المميزات مجاناً</h2>
+            <p class="text-xl text-primary-100 mb-8">ابدأ رحلتك القادمة بثقة مع أقوى منصة لإدارة مصاريف السفر الجماعي</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-primary px-8 py-4 rounded-button font-cairo font-bold text-lg hover:bg-primary-50 transition-all duration-300 transform hover:scale-105">
+                    إنشاء رحلة تجريبية
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-button font-cairo font-semibold text-lg hover:bg-white hover:text-primary transition-all duration-300">
+                    مشاهدة العرض التوضيحي
+                </button>
+            </div>
+            
+            <div class="mt-8 flex justify-center items-center space-x-reverse space-x-8 text-primary-200">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                    </svg>
+                    <span>مجاني تماماً</span>
+                </div>
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                    </svg>
+                    <span>لا توجد رسوم خفية</span>
+                </div>
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                    </svg>
+                    <span>دعم فني ٢٤/٧</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-accent ml-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20 10H28L22 16L24 24L16 20L8 24L10 16L4 10H12L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-cairo font-bold">TripSplit</span>
+                    </div>
+                    <p class="text-primary-200 mb-4">منصة إدارة مصاريف السفر الجماعي الأولى باللغة العربية</p>
+                    <div class="flex space-x-reverse space-x-4">
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z.017 0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-cairo font-semibold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="text-primary-200 hover:text-white transition-colors">الرئيسية</a></li>
+                        <li><a href="product_features.html" class="text-primary-200 hover:text-white transition-colors">المميزات</a></li>
+                        <li><a href="how_it_works.html" class="text-primary-200 hover:text-white transition-colors">كيف يعمل</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">الأسعار</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="font-cairo font-semibold text-lg mb-4">الدعم</h4>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">مركز المساعدة</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">اتصل بنا</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">الأسئلة الشائعة</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">البلاغات</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-cairo font-semibold text-lg mb-4">قانوني</h4>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">سياسة الخصوصية</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">شروط الاستخدام</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">سياسة الكوكيز</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors">إخلاء المسؤولية</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-800 mt-8 pt-8 text-center">
+                <p class="text-primary-200">© ٢٠٢٥ TripSplit. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Overlay (Hidden by default) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+        <div class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg p-6">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-xl font-cairo font-bold text-primary">القائمة</span>
+                <button id="close-menu" class="p-2">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="space-y-4">
+                <a href="homepage.html" class="block text-text-secondary py-2">الرئيسية</a>
+                <a href="product_features.html" class="block text-primary font-medium py-2">المميزات</a>
+                <a href="how_it_works.html" class="block text-text-secondary py-2">كيف يعمل</a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.querySelector('button[class*="md:hidden"]');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+        }
+
+        if (closeMenuBtn && mobileMenu) {
+            closeMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+
+        // Close menu when clicking overlay
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu || e.target.classList.contains('bg-black')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+
+        // Feature category navigation
+        const categoryButtons = document.querySelectorAll('[data-category]');
+        const sections = {
+            'splitting': document.getElementById('splitting-section'),
+            'receipts': document.getElementById('receipts-section'),
+            'payments': document.getElementById('payments-section'),
+            'communication': document.getElementById('communication-section')
+        };
+
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                // Update button styles
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-white', 'text-primary', 'border-2', 'border-primary');
+                });
+                
+                button.classList.remove('bg-white', 'text-primary', 'border-2', 'border-primary');
+                button.classList.add('bg-primary', 'text-white');
+                
+                // Scroll to section
+                if (sections[category]) {
+                    sections[category].scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading states to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!this.disabled && !this.hasAttribute('data-category')) {
+                    const originalText = this.textContent;
+                    this.textContent = 'جاري التحميل...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                }
+            });
+        });
+
+        // Animate settlement reveal on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-settlement-reveal');
+                }
+            });
+        }, observerOptions);
+
+        // Observe settlement cards
+        document.querySelectorAll('.bg-success-50, .bg-accent-50, .bg-primary-50').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

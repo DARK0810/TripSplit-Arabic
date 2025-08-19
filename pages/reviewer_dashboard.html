@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المراجع - تريب سبليت</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        .expense-card {
+            transition: all 0.3s ease;
+        }
+        .expense-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .review-status {
+            transition: all 0.3s ease;
+        }
+        .review-status.approved {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .review-status.rejected {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+        .review-status.pending {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .inquiry-badge {
+            animation: pulse 2s infinite;
+        }
+        .receipt-viewer {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-arabic">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Trip Info -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-600 rounded-lg flex items-center justify-center ml-3">
+                        <i id="tripIcon" class="fas fa-mosque text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 id="tripName" class="text-lg font-bold text-gray-900">رحلة العمرة الشتوية</h1>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-calendar-alt ml-1"></i>
+                            <span id="tripDates">15/12/2024 - 22/12/2024</span>
+                            <span id="tripStatus" class="status-badge px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium mr-3">
+                                <i class="fas fa-check-circle ml-1"></i>نشطة
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Review Progress -->
+                    <div class="hidden md:flex items-center bg-blue-50 px-3 py-2 rounded-lg">
+                        <i class="fas fa-clipboard-check text-blue-600 ml-2"></i>
+                        <span class="text-sm text-blue-800">
+                            <span id="reviewProgress">12/15</span> مراجعة
+                        </span>
+                    </div>
+
+                    <!-- Notifications -->
+                    <button id="notificationsBtn" class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span id="notificationCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">3</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center ml-2">
+                                <i class="fas fa-user-check text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium hidden md:block">د. سارة أحمد</span>
+                            <i class="fas fa-chevron-down text-xs mr-2"></i>
+                        </button>
+                        
+                        <!-- User Dropdown -->
+                        <div id="userMenu" class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 hidden">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user ml-2"></i>الملف الشخصي
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-cog ml-2"></i>الإعدادات
+                            </a>
+                            <hr class="my-2">
+                            <a href="index.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt ml-2"></i>تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Main Content Area -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Review Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-receipt text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="mr-4">
+                                <p class="text-sm text-gray-600">إجمالي المصاريف</p>
+                                <p id="totalExpenses" class="text-2xl font-bold text-gray-900">15</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                            <div class="mr-4">
+                                <p class="text-sm text-gray-600">تمت المراجعة</p>
+                                <p id="reviewedExpenses" class="text-2xl font-bold text-gray-900">12</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                            </div>
+                            <div class="mr-4">
+                                <p class="text-sm text-gray-600">في الانتظار</p>
+                                <p id="pendingExpenses" class="text-2xl font-bold text-gray-900">3</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                            </div>
+                            <div class="mr-4">
+                                <p class="text-sm text-gray-600">تحتاج توضيح</p>
+                                <p id="inquiryExpenses" class="text-2xl font-bold text-gray-900">2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter and Search -->
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="relative">
+                                <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input id="searchExpenses" type="text" placeholder="البحث في المصاريف..." 
+                                       class="pl-4 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <select id="filterStatus" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="all">جميع الحالات</option>
+                                <option value="pending">في الانتظار</option>
+                                <option value="approved">مؤكد</option>
+                                <option value="rejected">مرفوض</option>
+                                <option value="inquiry">يحتاج توضيح</option>
+                            </select>
+                            <select id="filterCategory" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="all">جميع الفئات</option>
+                                <option value="food">طعام</option>
+                                <option value="accommodation">إقامة</option>
+                                <option value="transport">مواصلات</option>
+                                <option value="shopping">تسوق</option>
+                                <option value="entertainment">ترفيه</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center space-x-2 space-x-reverse">
+                            <button id="bulkApproveBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <i class="fas fa-check ml-1"></i>اعتماد المحدد
+                            </button>
+                            <button id="exportReportBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-download ml-1"></i>تصدير التقرير
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenses List -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900">
+                                <i class="fas fa-list-alt ml-2"></i>مصاريف الرحلة
+                            </h3>
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <label for="selectAll" class="text-sm text-gray-600">تحديد الكل</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="expensesList" class="divide-y divide-gray-200">
+                        <!-- Expenses will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sidebar space-y-6">
+                    <!-- Trip Summary -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-chart-pie ml-2"></i>ملخص الرحلة
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">إجمالي المبلغ</span>
+                                <span id="totalAmount" class="font-semibold text-gray-900">2,450.75 ريال</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">عدد المشاركين</span>
+                                <span id="totalParticipants" class="font-semibold text-gray-900">4 أشخاص</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">متوسط النصيب</span>
+                                <span id="averageShare" class="font-semibold text-gray-900">612.69 ريال</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">نسبة المراجعة</span>
+                                <span id="reviewPercentage" class="font-semibold text-green-600">80%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Actions -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-tasks ml-2"></i>إجراءات المراجعة
+                        </h3>
+                        <div class="space-y-3">
+                            <button id="approveAllBtn" class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-check-double ml-1"></i>اعتماد جميع المصاريف
+                            </button>
+                            <button id="requestClarificationBtn" class="w-full px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors">
+                                <i class="fas fa-question-circle ml-1"></i>طلب توضيحات
+                            </button>
+                            <button id="generateReportBtn" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-file-alt ml-1"></i>إنشاء تقرير مفصل
+                            </button>
+                            <button id="contactOrganizerBtn" class="w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                                <i class="fas fa-comments ml-1"></i>التواصل مع المنظم
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-history ml-2"></i>الأنشطة الأخيرة
+                        </h3>
+                        <div id="recentActivities" class="space-y-3">
+                            <!-- Activities will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense Details Modal -->
+    <div id="expenseModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-gray-900">
+                            <i class="fas fa-receipt ml-2"></i>تفاصيل المصروف
+                        </h3>
+                        <button id="closeExpenseModal" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="expenseModalContent" class="p-6">
+                    <!-- Expense details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-lg w-full">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-gray-900">
+                            <i class="fas fa-question-circle ml-2"></i>طلب توضيح
+                        </h3>
+                        <button id="closeInquiryModal" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">نوع الاستفسار</label>
+                        <select id="inquiryType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="receipt">طلب إيصال</option>
+                            <option value="amount">استفسار عن المبلغ</option>
+                            <option value="participants">استفسار عن المشاركين</option>
+                            <option value="category">استفسار عن الفئة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">رسالة الاستفسار</label>
+                        <textarea id="inquiryMessage" rows="4" 
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                  placeholder="اكتب استفسارك هنا..."></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-3 space-x-reverse">
+                        <button id="cancelInquiry" class="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors">
+                            إلغاء
+                        </button>
+                        <button id="sendInquiry" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-paper-plane ml-1"></i>إرسال الاستفسار
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="fixed top-0 right-0 h-full w-80 bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-bell ml-2"></i>الإشعارات
+                </h3>
+                <button id="closeNotifications" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div id="notificationsList" class="p-4 space-y-3 overflow-y-auto h-full pb-20">
+            <!-- Notifications will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Scripts -->
+    <script src="../js/reviewer-dashboard.js"></script>
+</body>
+</html>

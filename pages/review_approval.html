@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعة والاعتماد - TripSplit</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+    <link rel="stylesheet" href="../css/enhanced-ui.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .review-card {
+            transition: all 0.3s ease;
+        }
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .status-pending {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+        .status-approved {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .status-rejected {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        .status-inquiry {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .expense-image {
+            max-width: 200px;
+            max-height: 150px;
+            object-fit: cover;
+        }
+        .chat-bubble {
+            max-width: 70%;
+        }
+        .chat-bubble.sent {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        .chat-bubble.received {
+            background: #f3f4f6;
+        }
+        .review-progress {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .priority-high {
+            border-right: 4px solid #ef4444;
+        }
+        .priority-medium {
+            border-right: 4px solid #f59e0b;
+        }
+        .priority-low {
+            border-right: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-arabic">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="backBtn" class="ml-4 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-arrow-right text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">المراجعة والاعتماد</h1>
+                        <p class="text-sm text-gray-600">رحلة العمرة - رمضان 2024</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        <button id="bulkApproveBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-check-double ml-1"></i>اعتماد الكل
+                        </button>
+                        
+                        <button id="exportReviewBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-download ml-1"></i>تصدير
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 space-x-reverse p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">د. خالد المراجع</span>
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userMenu" class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الملف الشخصي</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الإعدادات</a>
+                            <hr class="my-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Review Progress Summary -->
+        <div class="review-progress text-white rounded-xl p-6 mb-8 animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="totalExpenses">24</div>
+                    <div class="text-sm opacity-90">إجمالي المصاريف</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="approvedExpenses">18</div>
+                    <div class="text-sm opacity-90">معتمدة</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="pendingExpenses">4</div>
+                    <div class="text-sm opacity-90">قيد المراجعة</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-1" id="inquiryExpenses">2</div>
+                    <div class="text-sm opacity-90">تحتاج استفسار</div>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm opacity-90">تقدم المراجعة</span>
+                    <span class="text-sm opacity-90" id="progressPercentage">75%</span>
+                </div>
+                <div class="w-full bg-white bg-opacity-20 rounded-full h-2">
+                    <div class="bg-white h-2 rounded-full transition-all duration-500" style="width: 75%" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Expenses Review List -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Filters -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold text-gray-900">فلترة المصاريف</h2>
+                        <button id="clearFiltersBtn" class="text-sm text-blue-600 hover:text-blue-800">مسح الفلاتر</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">الحالة</label>
+                            <select id="statusFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option value="">جميع الحالات</option>
+                                <option value="pending">قيد المراجعة</option>
+                                <option value="approved">معتمدة</option>
+                                <option value="rejected">مرفوضة</option>
+                                <option value="inquiry">تحتاج استفسار</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">الفئة</label>
+                            <select id="categoryFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option value="">جميع الفئات</option>
+                                <option value="transport">النقل</option>
+                                <option value="accommodation">الإقامة</option>
+                                <option value="food">الطعام</option>
+                                <option value="activities">الأنشطة</option>
+                                <option value="shopping">التسوق</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">المبلغ</label>
+                            <select id="amountFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option value="">جميع المبالغ</option>
+                                <option value="0-100">أقل من 100 ريال</option>
+                                <option value="100-500">100-500 ريال</option>
+                                <option value="500-1000">500-1000 ريال</option>
+                                <option value="1000+">أكثر من 1000 ريال</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">الأولوية</label>
+                            <select id="priorityFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option value="">جميع الأولويات</option>
+                                <option value="high">عالية</option>
+                                <option value="medium">متوسطة</option>
+                                <option value="low">منخفضة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="البحث في المصاريف..." 
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-2 pr-10 text-sm">
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenses List -->
+                <div class="space-y-4" id="expensesList">
+                    <!-- Expenses will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Review Actions Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Stats -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إحصائيات سريعة</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-check text-green-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">معتمدة</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-green-600">8,450 ريال</div>
+                                <div class="text-xs text-gray-500">18 مصروف</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-clock text-yellow-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">قيد المراجعة</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-yellow-600">1,200 ريال</div>
+                                <div class="text-xs text-gray-500">4 مصاريف</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center ml-2">
+                                    <i class="fas fa-question text-purple-600 text-sm"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900">تحتاج استفسار</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-purple-600">800 ريال</div>
+                                <div class="text-xs text-gray-500">2 مصاريف</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إجراءات سريعة</h3>
+                    <div class="space-y-3">
+                        <button id="approveAllPendingBtn" class="w-full px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-check-circle ml-2"></i>
+                            اعتماد المعلقة
+                        </button>
+                        
+                        <button id="generateReviewReportBtn" class="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-file-alt ml-2"></i>
+                            تقرير المراجعة
+                        </button>
+                        
+                        <button id="contactOrganizerBtn" class="w-full px-4 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-comments ml-2"></i>
+                            التواصل مع المنظم
+                        </button>
+                        
+                        <button id="scheduleReviewBtn" class="w-full px-4 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-calendar ml-2"></i>
+                            جدولة المراجعة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Communications -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">التواصل الأخير</h3>
+                    <div class="space-y-3" id="recentCommunications">
+                        <!-- Communications will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Review Guidelines -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">إرشادات المراجعة</h3>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 ml-2 mt-0.5"></i>
+                            <span>تحقق من وجود الإيصالات والمستندات</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-calculator text-blue-500 ml-2 mt-0.5"></i>
+                            <span>تأكد من صحة المبالغ والحسابات</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-tags text-purple-500 ml-2 mt-0.5"></i>
+                            <span>راجع تصنيف المصاريف</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-comments text-orange-500 ml-2 mt-0.5"></i>
+                            <span>اطرح الاستفسارات عند الحاجة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Expense Review Modal -->
+    <div id="expenseReviewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-gray-900" id="reviewModalTitle">مراجعة المصروف</h3>
+                <button id="closeReviewModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="reviewModalContent">
+                <!-- Review content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-2xl mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">طرح استفسار</h3>
+                <button id="closeInquiryModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">نوع الاستفسار</label>
+                    <select id="inquiryType" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                        <option value="receipt">طلب إيصال إضافي</option>
+                        <option value="amount">استفسار عن المبلغ</option>
+                        <option value="category">تصنيف المصروف</option>
+                        <option value="details">تفاصيل إضافية</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">رسالة الاستفسار</label>
+                    <textarea id="inquiryMessage" rows="4" 
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2" 
+                              placeholder="اكتب استفسارك هنا..."></textarea>
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="urgentInquiry" class="ml-2">
+                    <label for="urgentInquiry" class="text-sm text-gray-700">استفسار عاجل</label>
+                </div>
+                
+                <div class="flex space-x-3 space-x-reverse pt-4">
+                    <button id="sendInquiryBtn" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        إرسال الاستفسار
+                    </button>
+                    <button onclick="document.getElementById('inquiryModal').classList.add('hidden')" 
+                            class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Communication Modal -->
+    <div id="communicationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-2xl mx-4 max-h-[80vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">التواصل مع المنظم</h3>
+                <button id="closeCommunicationModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-y-auto mb-4 p-4 bg-gray-50 rounded-lg" id="chatMessages">
+                <!-- Chat messages will be populated by JavaScript -->
+            </div>
+            
+            <!-- Message Input -->
+            <div class="flex space-x-2 space-x-reverse">
+                <input type="text" id="messageInput" placeholder="اكتب رسالتك..." 
+                       class="flex-1 border border-gray-300 rounded-lg px-3 py-2">
+                <button id="sendMessageBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <script src="../js/review-approval.js"></script>
+    <script src="../js/ui-enhancements.js"></script>
+    <script src="../js/performance-security.js"></script>
+</body>
+</html>

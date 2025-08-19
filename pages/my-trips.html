@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رحلاتي - TripSplit</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="../js/user-manager.js"></script>
+</head>
+<body class="bg-background font-noto text-text-primary">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-soft sticky top-0 z-50">
+        <nav class="px-4 sm:px-6 lg:px-8">
+            <div class="header-centered h-16">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="homepage.html" class="logo-link">
+                        <svg class="h-8 w-8 text-primary ml-2" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L20 10H28L22 16L24 24L16 20L8 24L10 16L4 10H12L16 2Z"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-cairo font-bold text-gradient-primary">TripSplit</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="nav-links hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">الرئيسية</a>
+                    <a href="product_features.html" class="text-text-secondary hover:text-primary transition-colors">المميزات</a>
+                    <a href="how_it_works.html" class="text-text-secondary hover:text-primary transition-colors">كيف يعمل</a>
+                    <a href="trip-calculator.html" class="text-text-secondary hover:text-primary transition-colors">الحاسبة</a>
+                    <a href="my-trips.html" class="text-primary font-medium hover:text-primary-700 transition-colors">رحلاتي</a>
+                </div>
+                
+                <!-- User Profile Section will be inserted here by user-manager.js -->
+                <div class="user-section">
+                    <!-- Mobile Menu Button -->
+                    <div class="flex items-center space-x-reverse space-x-4">
+                        <button class="md:hidden p-2">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-amiri font-bold text-primary mb-2">رحلاتي</h1>
+            <p class="text-text-secondary">إدارة وعرض جميع رحلاتك المحفوظة</p>
+        </div>
+
+        <!-- Guest Message -->
+        <div id="guestMessage" class="card-elevated p-8 text-center mb-8">
+            <svg class="w-16 h-16 text-text-secondary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <h3 class="text-xl font-cairo font-semibold text-text-primary mb-2">مرحباً بك في صفحة رحلاتي</h3>
+            <p class="text-text-secondary mb-6">سجل دخولك لحفظ رحلاتك المفضلة والوصول إليها في أي وقت</p>
+            <button onclick="showLoginModal()" class="btn-primary">تسجيل دخول</button>
+        </div>
+
+        <!-- User Trips Section -->
+        <div id="userTripsSection" class="hidden">
+            <!-- Filter and Search -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                <div class="flex-1">
+                    <input type="text" id="searchTrips" placeholder="البحث في الرحلات..." class="input-field w-full">
+                </div>
+                <select id="filterStatus" class="input-field">
+                    <option value="all">جميع الرحلات</option>
+                    <option value="active">الرحلات النشطة</option>
+                    <option value="completed">الرحلات المكتملة</option>
+                    <option value="favorites">المفضلة</option>
+                </select>
+            </div>
+
+            <!-- Trips Grid -->
+            <div id="tripsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Trip cards will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-12">
+                <svg class="w-16 h-16 text-text-secondary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h3 class="text-xl font-cairo font-semibold text-text-primary mb-2">لا توجد رحلات محفوظة</h3>
+                <p class="text-text-secondary mb-6">قم بتسجيل الدخول لعرض رحلاتك المحفوظة</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تسجيل دخول</h3>
+                <button onclick="closeLoginModal()" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">كلمة المرور</label>
+                        <input type="password" id="loginPassword" class="input-field" required>
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="rememberMe" class="ml-2">
+                            <span class="text-sm text-text-secondary">تذكرني</span>
+                        </label>
+                        <button type="button" class="text-sm text-primary hover:text-primary-700">نسيت كلمة المرور؟</button>
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="submit" class="btn-primary flex-1">تسجيل دخول</button>
+                        <button type="button" onclick="showRegisterForm()" class="btn-secondary flex-1">إنشاء حساب</button>
+                    </div>
+                </form>
+                
+                <!-- Register Form (Hidden by default) -->
+                <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerName" class="form-label">الاسم الكامل</label>
+                        <input type="text" id="registerName" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">كلمة المرور</label>
+                        <input type="password" id="registerPassword" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                        <input type="password" id="confirmPassword" class="input-field" required>
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="submit" class="btn-primary flex-1">إنشاء حساب</button>
+                        <button type="button" onclick="showLoginForm()" class="btn-secondary flex-1">تسجيل دخول</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-text-secondary">
+                <p>&copy; 2024 TripSplit. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User management
+        let currentUser = null;
+        let userTrips = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserLogin();
+            loadUserTrips();
+        });
+
+        // Check if user is logged in
+        function checkUserLogin() {
+            const savedUser = localStorage.getItem('tripSplitUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showUserSection();
+            } else {
+                showGuestSection();
+            }
+        }
+
+        // Show user section
+        function showUserSection() {
+            document.getElementById('guestMessage').classList.add('hidden');
+            document.getElementById('userTripsSection').classList.remove('hidden');
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('userSection').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.name;
+        }
+
+        // Show guest section
+        function showGuestSection() {
+            document.getElementById('guestMessage').classList.remove('hidden');
+            document.getElementById('userTripsSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('userSection').classList.add('hidden');
+        }
+
+        // Login modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            showLoginForm();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+        }
+
+        function showRegisterForm() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Simple validation (in real app, this would be server-side)
+            const users = JSON.parse(localStorage.getItem('tripSplitUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                if (rememberMe) {
+                    localStorage.setItem('tripSplitUser', JSON.stringify(user));
+                } else {
+                    sessionStorage.setItem('tripSplitUser', JSON.stringify(user));
+                }
+                closeLoginModal();
+                showUserSection();
+                loadUserTrips();
+                showNotification('تم تسجيل الدخول بنجاح', 'success');
+            } else {
+                showNotification('بيانات الدخول غير صحيحة', 'error');
+            }
+        }
+
+        // Handle registration
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showNotification('كلمات المرور غير متطابقة', 'error');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('tripSplitUsers') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showNotification('البريد الإلكتروني مستخدم بالفعل', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now().toString(),
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('tripSplitUsers', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('tripSplitUser', JSON.stringify(newUser));
+            
+            closeLoginModal();
+            showUserSection();
+            loadUserTrips();
+            showNotification('تم إنشاء الحساب بنجاح', 'success');
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('tripSplitUser');
+            sessionStorage.removeItem('tripSplitUser');
+            showGuestSection();
+            showNotification('تم تسجيل الخروج بنجاح', 'success');
+        }
+
+        // Load user trips
+        function loadUserTrips() {
+            if (!currentUser) return;
+
+            const allTrips = JSON.parse(localStorage.getItem('userTrips') || '[]');
+            userTrips = allTrips.filter(trip => trip.userId === currentUser.id);
+            
+            displayTrips(userTrips);
+        }
+
+        // Display trips
+        function displayTrips(trips) {
+            const tripsGrid = document.getElementById('tripsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (trips.length === 0) {
+                tripsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            tripsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            tripsGrid.innerHTML = trips.map(trip => createTripCard(trip)).join('');
+        }
+
+        // Create trip card HTML
+        function createTripCard(trip) {
+            const isFavorite = trip.isFavorite || false;
+            const statusClass = trip.status === 'completed' ? 'text-success' : 'text-primary';
+            const statusText = trip.status === 'completed' ? 'مكتملة' : 'نشطة';
+
+            return `
+                <div class="card-elevated hover:shadow-lg transition-shadow duration-300">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-cairo font-semibold text-lg text-text-primary mb-1">${trip.name}</h3>
+                                <p class="text-text-secondary text-sm">${trip.destination}</p>
+                            </div>
+                            <div class="flex items-center space-x-reverse space-x-2">
+                                <button onclick="toggleFavorite('${trip.id}')" class="p-1 hover:bg-gray-100 rounded">
+                                    <svg class="w-5 h-5 ${isFavorite ? 'text-accent fill-current' : 'text-text-secondary'}" fill="${isFavorite ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                                <span class="text-xs px-2 py-1 rounded-full bg-gray-100 ${statusClass}">${statusText}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-text-secondary">المشاركون:</span>
+                                <span class="font-medium">${trip.participantCount || 0} شخص</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-text-secondary">الميزانية:</span>
+                                <span class="font-medium">${formatCurrency(trip.totalBudget || 0, trip.currency || 'TRY')}</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-text-secondary">التاريخ:</span>
+                                <span class="font-medium">${formatDate(trip.startDate)} - ${formatDate(trip.endDate)}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button onclick="viewTrip('${trip.id}')" class="btn-primary flex-1 text-sm py-2">عرض التفاصيل</button>
+                            <button onclick="deleteTrip('${trip.id}')" class="btn-secondary text-sm py-2 px-3">حذف</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle favorite
+        function toggleFavorite(tripId) {
+            const allTrips = JSON.parse(localStorage.getItem('userTrips') || '[]');
+            const tripIndex = allTrips.findIndex(trip => trip.id === tripId);
+            
+            if (tripIndex !== -1) {
+                allTrips[tripIndex].isFavorite = !allTrips[tripIndex].isFavorite;
+                localStorage.setItem('userTrips', JSON.stringify(allTrips));
+                loadUserTrips();
+                
+                const message = allTrips[tripIndex].isFavorite ? 'تمت إضافة الرحلة للمفضلة' : 'تم إزالة الرحلة من المفضلة';
+                showNotification(message, 'success');
+            }
+        }
+
+        // View trip
+        function viewTrip(tripId) {
+            window.location.href = `trip-details.html?id=${tripId}`;
+        }
+
+        // Delete trip
+        function deleteTrip(tripId) {
+            if (confirm('هل أنت متأكد من حذف هذه الرحلة؟')) {
+                const allTrips = JSON.parse(localStorage.getItem('userTrips') || '[]');
+                const filteredTrips = allTrips.filter(trip => trip.id !== tripId);
+                localStorage.setItem('userTrips', JSON.stringify(filteredTrips));
+                loadUserTrips();
+                showNotification('تم حذف الرحلة بنجاح', 'success');
+            }
+        }
+
+        // Search and filter functionality
+        document.getElementById('searchTrips').addEventListener('input', function(e) {
+            filterTrips();
+        });
+
+        document.getElementById('filterStatus').addEventListener('change', function(e) {
+            filterTrips();
+        });
+
+        function filterTrips() {
+            const searchTerm = document.getElementById('searchTrips').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            
+            let filteredTrips = userTrips.filter(trip => {
+                const matchesSearch = trip.name.toLowerCase().includes(searchTerm) || 
+                                    trip.destination.toLowerCase().includes(searchTerm);
+                
+                let matchesStatus = true;
+                if (statusFilter === 'active') {
+                    matchesStatus = trip.status !== 'completed';
+                } else if (statusFilter === 'completed') {
+                    matchesStatus = trip.status === 'completed';
+                } else if (statusFilter === 'favorites') {
+                    matchesStatus = trip.isFavorite === true;
+                }
+                
+                return matchesSearch && matchesStatus;
+            });
+            
+            displayTrips(filteredTrips);
+        }
+
+        // Utility functions
+        function formatCurrency(amount, currency) {
+            const localeMap = {
+                'TRY': 'tr-TR',
+                'USD': 'en-US',
+                'EUR': 'de-DE',
+                'SAR': 'ar-SA',
+                'AED': 'ar-AE'
+            };
+            
+            const locale = localeMap[currency] || 'tr-TR';
+            return new Intl.NumberFormat(locale, {
+                style: 'currency',
+                currency: currency
+            }).format(amount);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA');
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${
+                type === 'success' ? 'bg-success text-white' : 'bg-error text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>

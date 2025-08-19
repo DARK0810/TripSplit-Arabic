@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المميزات الثقافية - TripSplit</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .prayer-time-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gift-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .family-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .cultural-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f0f0f0' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .prayer-notification {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-arabic">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <button id="backBtn" class="ml-4 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-arrow-right text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">المميزات الثقافية</h1>
+                        <p class="text-sm text-gray-600">إعدادات مخصصة للثقافة العربية والإسلامية</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="notificationsBtn" class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span id="notificationCount" class="absolute -top-1 -left-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">3</span>
+                    </button>
+                    
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 space-x-reverse p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">أحمد محمد</span>
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </button>
+                        
+                        <div id="userMenu" class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الملف الشخصي</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">الإعدادات</a>
+                            <hr class="my-1">
+                            <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-50">تسجيل الخروج</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Cultural Features Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Prayer Times Card -->
+            <div class="prayer-time-card text-white rounded-xl p-6 cultural-pattern animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-mosque text-white text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-2xl font-bold" id="nextPrayerTime">18:30</div>
+                        <div class="text-sm opacity-90" id="nextPrayerName">المغرب</div>
+                    </div>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">أوقات الصلاة</h3>
+                <p class="text-sm opacity-90">تذكيرات تلقائية وإيقاف الإشعارات أثناء الصلاة</p>
+                <div class="mt-4">
+                    <button id="prayerSettingsBtn" class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full hover:bg-opacity-30 transition-colors">
+                        <i class="fas fa-cog ml-1"></i>الإعدادات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gift Management Card -->
+            <div class="gift-card text-white rounded-xl p-6 cultural-pattern animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-gift text-white text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-2xl font-bold" id="totalGifts">12</div>
+                        <div class="text-sm opacity-90">هدية مسجلة</div>
+                    </div>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">إدارة الهدايا</h3>
+                <p class="text-sm opacity-90">تتبع الهدايا والكرم وتوزيع التكاليف بعدالة</p>
+                <div class="mt-4">
+                    <button id="giftManagementBtn" class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full hover:bg-opacity-30 transition-colors">
+                        <i class="fas fa-plus ml-1"></i>إضافة هدية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Family Dynamics Card -->
+            <div class="family-card text-white rounded-xl p-6 cultural-pattern animate-fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-users text-white text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-2xl font-bold" id="familyMembers">8</div>
+                        <div class="text-sm opacity-90">فرد عائلة</div>
+                    </div>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">ديناميكيات العائلة</h3>
+                <p class="text-sm opacity-90">أدوار عائلية وتوزيع المسؤوليات حسب التقاليد</p>
+                <div class="mt-4">
+                    <button id="familySettingsBtn" class="text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full hover:bg-opacity-30 transition-colors">
+                        <i class="fas fa-users-cog ml-1"></i>إدارة الأدوار
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Sections -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Prayer Times Section -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center ml-3">
+                            <i class="fas fa-mosque text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-gray-900">أوقات الصلاة</h2>
+                            <p class="text-sm text-gray-600">الرياض، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    <button id="locationBtn" class="text-sm text-blue-600 hover:text-blue-700">
+                        <i class="fas fa-map-marker-alt ml-1"></i>تغيير الموقع
+                    </button>
+                </div>
+
+                <!-- Prayer Times List -->
+                <div class="space-y-3 mb-6">
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-sun text-orange-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">الفجر</div>
+                                <div class="text-xs text-gray-500">صلاة الفجر</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-gray-900">05:15</div>
+                            <div class="text-xs text-gray-500">باقي 8 ساعات</div>
+                        </div>
+                    </div>
+
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-sun text-yellow-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">الشروق</div>
+                                <div class="text-xs text-gray-500">شروق الشمس</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-gray-900">06:42</div>
+                            <div class="text-xs text-gray-500">باقي 9 ساعات</div>
+                        </div>
+                    </div>
+
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-sun text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">الظهر</div>
+                                <div class="text-xs text-gray-500">صلاة الظهر</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-gray-900">12:18</div>
+                            <div class="text-xs text-gray-500">باقي 3 ساعات</div>
+                        </div>
+                    </div>
+
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-sun text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">العصر</div>
+                                <div class="text-xs text-gray-500">صلاة العصر</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-gray-900">15:45</div>
+                            <div class="text-xs text-gray-500">باقي 6 ساعات</div>
+                        </div>
+                    </div>
+
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg bg-purple-50 border border-purple-200 prayer-notification">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-moon text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">المغرب</div>
+                                <div class="text-xs text-purple-600 font-medium">الصلاة القادمة</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-purple-600">18:30</div>
+                            <div class="text-xs text-purple-500">باقي 30 دقيقة</div>
+                        </div>
+                    </div>
+
+                    <div class="prayer-time-item flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-star text-indigo-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">العشاء</div>
+                                <div class="text-xs text-gray-500">صلاة العشاء</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-semibold text-gray-900">20:00</div>
+                            <div class="text-xs text-gray-500">باقي ساعتان</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prayer Settings -->
+                <div class="border-t border-gray-200 pt-4">
+                    <h3 class="text-sm font-medium text-gray-900 mb-3">إعدادات التذكير</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-bell text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">تذكيرات الصلاة</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="prayerReminders" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-volume-mute text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">إيقاف الإشعارات أثناء الصلاة</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="silentDuringPrayer" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">تذكير قبل الصلاة بـ</span>
+                            </div>
+                            <select id="reminderTime" class="text-sm border border-gray-300 rounded-lg px-3 py-1 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="5">5 دقائق</option>
+                                <option value="10" selected>10 دقائق</option>
+                                <option value="15">15 دقيقة</option>
+                                <option value="30">30 دقيقة</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gift Management Section -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center ml-3">
+                            <i class="fas fa-gift text-pink-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-gray-900">إدارة الهدايا والكرم</h2>
+                            <p class="text-sm text-gray-600">تتبع الهدايا وتوزيع التكاليف</p>
+                        </div>
+                    </div>
+                    <button id="addGiftBtn" class="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors">
+                        <i class="fas fa-plus ml-1"></i>إضافة هدية
+                    </button>
+                </div>
+
+                <!-- Gift Categories -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="gift-category-card p-4 border border-gray-200 rounded-lg hover:border-pink-300 transition-colors cursor-pointer" data-category="host">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-home text-green-600 text-sm"></i>
+                            </div>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">5 هدايا</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900">هدايا المضيف</h3>
+                        <p class="text-xs text-gray-600 mt-1">هدايا للمضيف والعائلة المستضيفة</p>
+                    </div>
+
+                    <div class="gift-category-card p-4 border border-gray-200 rounded-lg hover:border-pink-300 transition-colors cursor-pointer" data-category="religious">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mosque text-purple-600 text-sm"></i>
+                            </div>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">3 هدايا</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900">هدايا دينية</h3>
+                        <p class="text-xs text-gray-600 mt-1">مصاحف، سجادات، تذكارات دينية</p>
+                    </div>
+
+                    <div class="gift-category-card p-4 border border-gray-200 rounded-lg hover:border-pink-300 transition-colors cursor-pointer" data-category="family">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users text-blue-600 text-sm"></i>
+                            </div>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">4 هدايا</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900">هدايا عائلية</h3>
+                        <p class="text-xs text-gray-600 mt-1">هدايا للأطفال والعائلة</p>
+                    </div>
+
+                    <div class="gift-category-card p-4 border border-gray-200 rounded-lg hover:border-pink-300 transition-colors cursor-pointer" data-category="souvenirs">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-camera text-yellow-600 text-sm"></i>
+                            </div>
+                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">2 هدايا</span>
+                        </div>
+                        <h3 class="font-medium text-gray-900">تذكارات</h3>
+                        <p class="text-xs text-gray-600 mt-1">تذكارات من الرحلة</p>
+                    </div>
+                </div>
+
+                <!-- Recent Gifts -->
+                <div class="border-t border-gray-200 pt-4">
+                    <h3 class="text-sm font-medium text-gray-900 mb-3">الهدايا الأخيرة</h3>
+                    <div class="space-y-3" id="recentGifts">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-home text-green-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">هدية للمضيف</div>
+                                    <div class="text-xs text-gray-600">عطور وحلويات</div>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-sm font-semibold text-gray-900">250 ريال</div>
+                                <div class="text-xs text-gray-500">مشترك: 4 أشخاص</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-mosque text-purple-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">مصاحف صغيرة</div>
+                                    <div class="text-xs text-gray-600">للتوزيع كهدايا</div>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-sm font-semibold text-gray-900">180 ريال</div>
+                                <div class="text-xs text-gray-500">مشترك: 3 أشخاص</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                    <i class="fas fa-users text-blue-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">ألعاب للأطفال</div>
+                                    <div class="text-xs text-gray-600">هدايا للأطفال في العائلة</div>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-sm font-semibold text-gray-900">320 ريال</div>
+                                <div class="text-xs text-gray-500">مشترك: 5 أشخاص</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift Settings -->
+                <div class="border-t border-gray-200 pt-4 mt-4">
+                    <h3 class="text-sm font-medium text-gray-900 mb-3">إعدادات الهدايا</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-lightbulb text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">اقتراحات هدايا تلقائية</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="giftSuggestions" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-balance-scale text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">توزيع تكلفة الهدايا تلقائياً</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="autoDistributeGifts" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Dynamics Section -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center ml-3">
+                        <i class="fas fa-users text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-900">ديناميكيات العائلة</h2>
+                        <p class="text-sm text-gray-600">إدارة الأدوار والمسؤوليات العائلية</p>
+                    </div>
+                </div>
+                <button id="manageFamilyBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-users-cog ml-1"></i>إدارة الأدوار
+                </button>
+            </div>
+
+            <!-- Family Roles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="family-role-card p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-crown text-red-600"></i>
+                        </div>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">1 شخص</span>
+                    </div>
+                    <h3 class="font-medium text-gray-900 mb-1">رب الأسرة</h3>
+                    <p class="text-xs text-gray-600 mb-3">المسؤول الرئيسي عن القرارات المالية</p>
+                    <div class="text-xs text-gray-500">
+                        <div>• اعتماد المصاريف الكبيرة</div>
+                        <div>• إدارة الميزانية العامة</div>
+                        <div>• اتخاذ القرارات النهائية</div>
+                    </div>
+                </div>
+
+                <div class="family-role-card p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-heart text-pink-600"></i>
+                        </div>
+                        <span class="text-xs bg-pink-100 text-pink-800 px-2 py-1 rounded-full">1 شخص</span>
+                    </div>
+                    <h3 class="font-medium text-gray-900 mb-1">ربة المنزل</h3>
+                    <p class="text-xs text-gray-600 mb-3">مسؤولة عن التخطيط والتنظيم</p>
+                    <div class="text-xs text-gray-500">
+                        <div>• تخطيط الوجبات</div>
+                        <div>• إدارة مصاريف الطعام</div>
+                        <div>• تنسيق الأنشطة العائلية</div>
+                    </div>
+                </div>
+
+                <div class="family-role-card p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-tie text-green-600"></i>
+                        </div>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">2 أشخاص</span>
+                    </div>
+                    <h3 class="font-medium text-gray-900 mb-1">الأبناء البالغون</h3>
+                    <p class="text-xs text-gray-600 mb-3">يشاركون في المصاريف والقرارات</p>
+                    <div class="text-xs text-gray-500">
+                        <div>• المساهمة في التكاليف</div>
+                        <div>• المساعدة في التنظيم</div>
+                        <div>• إدارة مصاريفهم الشخصية</div>
+                    </div>
+                </div>
+
+                <div class="family-role-card p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-child text-yellow-600"></i>
+                        </div>
+                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">4 أشخاص</span>
+                    </div>
+                    <h3 class="font-medium text-gray-900 mb-1">الأطفال</h3>
+                    <p class="text-xs text-gray-600 mb-3">لا يشاركون في التكاليف</p>
+                    <div class="text-xs text-gray-500">
+                        <div>• مصاريف منفصلة</div>
+                        <div>• أنشطة خاصة</div>
+                        <div>• هدايا وألعاب</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Settings -->
+            <div class="border-t border-gray-200 pt-6">
+                <h3 class="text-sm font-medium text-gray-900 mb-4">إعدادات العائلة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">حماية خصوصية الأطفال</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="childPrivacy" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-user-check text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">موافقة رب الأسرة للمصاريف الكبيرة</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="headApproval" checked>
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fas fa-balance-scale text-gray-400 ml-2"></i>
+                                <span class="text-sm text-gray-700">توزيع المصاريف حسب الدخل</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="incomeBasedSplit">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">حد الموافقة للمصاريف الكبيرة</label>
+                            <select id="approvalLimit" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="100">100 ريال</option>
+                                <option value="200">200 ريال</option>
+                                <option value="500" selected>500 ريال</option>
+                                <option value="1000">1000 ريال</option>
+                                <option value="2000">2000 ريال</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">طريقة تقسيم مصاريف الأطفال</label>
+                            <select id="childExpenseSplit" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="parents" selected>على الوالدين فقط</option>
+                                <option value="all_adults">على جميع البالغين</option>
+                                <option value="separate">منفصلة تماماً</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">لغة التواصل العائلي</label>
+                            <select id="familyLanguage" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="ar" selected>العربية</option>
+                                <option value="en">English</option>
+                                <option value="both">العربية والإنجليزية</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Gift Modal -->
+    <div id="addGiftModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">إضافة هدية جديدة</h3>
+                <button id="closeAddGiftModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="addGiftForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">نوع الهدية</label>
+                    <select id="giftCategory" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="host">هدية للمضيف</option>
+                        <option value="religious">هدية دينية</option>
+                        <option value="family">هدية عائلية</option>
+                        <option value="souvenirs">تذكارات</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">وصف الهدية</label>
+                    <input type="text" id="giftDescription" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="مثال: عطور وحلويات للمضيف">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">التكلفة (ريال)</label>
+                    <input type="number" id="giftAmount" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="250" min="0" step="0.01">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">المشاركون في التكلفة</label>
+                    <div class="space-y-2 max-h-32 overflow-y-auto border border-gray-200 rounded-lg p-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 ml-2" value="participant-1" checked>
+                            <span class="text-sm text-gray-700">أحمد محمد</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 ml-2" value="participant-2" checked>
+                            <span class="text-sm text-gray-700">فاطمة علي</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 ml-2" value="participant-3" checked>
+                            <span class="text-sm text-gray-700">سارة أحمد</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 ml-2" value="participant-4">
+                            <span class="text-sm text-gray-700">عبدالله محمد</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 space-x-reverse pt-4">
+                    <button type="submit" class="flex-1 px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors">
+                        <i class="fas fa-plus ml-1"></i>إضافة الهدية
+                    </button>
+                    <button type="button" id="cancelAddGift" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="fixed top-0 left-0 h-full w-80 bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900">الإشعارات</h3>
+                <button id="closeNotifications" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="p-4 space-y-3 overflow-y-auto h-full pb-20" id="notificationsList">
+            <!-- Notifications will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <script src="../js/cultural-features.js"></script>
+</body>
+</html>
